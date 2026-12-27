@@ -61,7 +61,21 @@ function item(id){ if(!cart[id]) cart[id] = {kg:0, pieces:0}; return cart[id]; }
 function change(id, field, d){
   const it = item(id);
   it[field] = Math.max(0, +(it[field] + d).toFixed(2));
-  render();
+  updateCard(id);   // حدّث الكارت ده بس، من غير إعادة رسم الصفحة
+  updateTotalsUI();
+}
+// تحديث كمية وسعر كارت واحد في مكانه، من غير ما الصفحة تتحرك أو الأنيميشن يتعاد
+function updateCard(id){
+  const card = document.querySelector('.card[data-id="' + id + '"]');
+  if(!card) return;
+  const it = item(id);
+  const prod = allProducts().find(x => x.id === id);
+  const kgEl = card.querySelector('.qty-kg');
+  if(kgEl) kgEl.textContent = kgLabel(it.kg);
+  const pcEl = card.querySelector('.qty-pieces');
+  if(pcEl) pcEl.textContent = it.pieces + ' ' + T[lang].piece;
+  const lt = card.querySelector('.line-total');
+  if(lt && prod) lt.textContent = it.kg > 0 ? '= ' + money(it.kg * prod.price) : '';
 }
 function filterCat(c){ cat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); render(); }
 function showView(v){
@@ -109,7 +123,7 @@ function render(){
     const it = item(p.id);
     const name = lang === 'ar' ? p.ar : (p.en || p.ar);
     const catName = T[lang][p.cat] || '';
-    return `<div class="card" style="animation-delay:${Math.min(i * 40, 400)}ms">
+    return `<div class="card" data-id="${p.id}" style="animation-delay:${Math.min(i * 40, 400)}ms">
       <div class="img-wrap">
         <img src="${p.img || FALLBACK_IMG}" alt="${name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
         <span class="badge fresh">${T[lang].fresh}</span>
@@ -119,21 +133,26 @@ function render(){
         <div class="name">${name}</div>
         <div class="price">${p.price} ${T[lang].perKg}</div>
         <div class="step">
-          <button aria-label="+" onclick="change('${p.id}','kg',${KG_STEP})">+</button>
-          <span>${kgLabel(it.kg)}</span>
-          <button aria-label="−" onclick="change('${p.id}','kg',-${KG_STEP})">−</button>
+          <button type="button" aria-label="+" onclick="change('${p.id}','kg',${KG_STEP})">+</button>
+          <span class="qty-kg">${kgLabel(it.kg)}</span>
+          <button type="button" aria-label="−" onclick="change('${p.id}','kg',-${KG_STEP})">−</button>
         </div>
         ${p.cat === 'poultry' ? `<div class="step pieces">
-          <button aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
-          <span>${it.pieces} ${T[lang].piece}</span>
-          <button aria-label="−" onclick="change('${p.id}','pieces',-1)">−</button>
+          <button type="button" aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
+          <span class="qty-pieces">${it.pieces} ${T[lang].piece}</span>
+          <button type="button" aria-label="−" onclick="change('${p.id}','pieces',-1)">−</button>
         </div>` : ''}
         <div class="line-total">${it.kg > 0 ? '= ' + money(it.kg * p.price) : ''}</div>
       </div>
     </div>`;
   }).join('');
   document.getElementById('noResults').classList.toggle('hidden', list.length > 0);
+  updateTotalsUI();
+  renderOrdersAdmin();
+}
 
+// السلة والشريط الثابت والعداد بس — من غير لمس شبكة المنتجات
+function updateTotalsUI(){
   const t = totals();
   document.getElementById('cart').innerHTML = t.lines.length
     ? t.lines.map(l => `<div class="row"><span>${lang === 'ar' ? l.p.ar : (l.p.en || l.p.ar)} — ${kgLabel(l.it.kg)}${l.it.pieces ? ` / ${l.it.pieces} ${T[lang].piece}` : ''}</span><b>${money(l.line)}</b></div>`).join('')
@@ -155,6 +174,9 @@ function render(){
   badge.textContent = t.lines.length;
   badge.classList.toggle('hidden', t.lines.length === 0);
 
+}
+
+function renderOrdersAdmin(){
   const ordersHtml = orders.length ? orders.slice().reverse().map(orderRow).join('')
                                     : `<p class="muted">${T[lang].noOrders}</p>`;
   document.getElementById('ordersList').innerHTML = ordersHtml;
