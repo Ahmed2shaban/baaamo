@@ -1,0 +1,256 @@
+// ===== الأسعار والمنتجات هنا: عدّل السعر من الرقم اللي جنب price =====
+// عشان تضيف منتج جديد: انسخ أي سطر من اللي تحت، غيّر الاسم والسعر والصورة،
+// وهو هيظهر في الموقع تلقائيًا. cat: veg=خضار, fruit=فاكهة, poultry=فراخ وطيور
+// أو ضيفه من تاب «إدارة المحل» جوه الموقع نفسه.
+// ملحوظة: كل صورة تحت متأكد منها بصريًا إنها نفس المنتج بالظبط.
+const PRODUCTS = [
+ {id:'tomato', cat:'veg', ar:'طماطم', en:'Tomatoes', price:17, img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&q=80'},
+ {id:'cucumber', cat:'veg', ar:'خيار', en:'Cucumber', price:22, img:'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600&q=80'},
+ {id:'potato', cat:'veg', ar:'بطاطس', en:'Potatoes', price:20, img:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80'},
+ {id:'onion', cat:'veg', ar:'بصل', en:'Onions', price:25, img:'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=600&q=80'},
+ {id:'carrot', cat:'veg', ar:'جزر', en:'Carrots', price:18, img:'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600&q=80'},
+ {id:'pepper', cat:'veg', ar:'فلفل', en:'Peppers', price:32, img:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600&q=80'},
+ {id:'banana', cat:'fruit', ar:'موز', en:'Bananas', price:35, img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80'},
+ {id:'apple', cat:'fruit', ar:'تفاح', en:'Apples', price:65, img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80'},
+ {id:'orange', cat:'fruit', ar:'برتقال', en:'Oranges', price:25, img:'https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80'},
+ {id:'grapes', cat:'fruit', ar:'عنب', en:'Grapes', price:55, img:'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80'},
+ {id:'chicken', cat:'poultry', ar:'فراخ بيضاء (وزارة)', en:'White Chicken', price:122, img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&q=80'},
+ {id:'baladi', cat:'poultry', ar:'فراخ بلدي', en:'Baladi Chicken', price:165, img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600&q=80'},
+ {id:'pigeon', cat:'poultry', ar:'حمام', en:'Pigeons', price:190, img:'https://images.pexels.com/photos/596792/pexels-photo-596792.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'},
+ {id:'duck', cat:'poultry', ar:'بط', en:'Duck', price:175, img:'https://kids.spcaeducation.org.nz/UserFiles/spcakidseducation/Image/magdalena-smolnicka-t15aAVGglwE-unsplash.jpg'},
+ {id:'goose', cat:'poultry', ar:'وز', en:'Goose', price:185, img:'https://liza.ua/wp-content/uploads/2021/02/lukas-boekhout-byy42etlmc4-unsplash.jpg'},
+ {id:'turkey', cat:'poultry', ar:'رومي', en:'Turkey', price:210, img:'https://bworldonline.com/wp-content/uploads/2022/11/mark-olsen-wo39JBLqzo8-unsplash-1536x1024.jpg'},
+];
+const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80';
+const KG_STEP = 0.5; // الكمية بتزيد وتنقص بالنص كيلو
+
+function load(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }
+function save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+let priceOverrides = load('baaamo_prices', {});
+let customProducts = load('baaamo_custom_products', []);
+let fees = load('baaamo_fees', {fee1:10, fee2:5, freeFrom:500});
+let orders = load('baaamo_orders', []);
+
+function allProducts(){
+  return PRODUCTS.concat(customProducts).map(p =>
+    priceOverrides[p.id] != null ? {...p, price: priceOverrides[p.id]} : p);
+}
+
+const cart = {};
+let cat = 'all', lang = 'ar', view = 'store';
+const T = {
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
+};
+
+// عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
+function kgLabel(kg){
+  if(lang !== 'ar') return kg + ' ' + T.en.kg;
+  const whole = Math.floor(kg), half = kg - whole === 0.5;
+  const names = {0:'',1:'كيلو',2:'اتنين كيلو',3:'تلاتة كيلو',4:'أربعة كيلو',5:'خمسة كيلو'};
+  if(kg === 0) return '0 كيلو';
+  if(whole === 0) return 'نص كيلو';
+  const base = names[whole] || (whole + ' كيلو');
+  return half ? base + ' ونص' : base;
+}
+function money(n){ return (Math.round(n * 100) / 100).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US') + (lang === 'ar' ? ' ج' : ' EGP'); }
+
+function item(id){ if(!cart[id]) cart[id] = {kg:0, pieces:0}; return cart[id]; }
+function change(id, field, d){
+  const it = item(id);
+  it[field] = Math.max(0, +(it[field] + d).toFixed(2));
+  render();
+}
+function filterCat(c){ cat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); render(); }
+function showView(v){
+  view = v;
+  document.querySelectorAll('.tab[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  ['store','cart','orders','admin'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
+  window.scrollTo({top:0, behavior:'smooth'});
+  render();
+}
+function logout(){
+  localStorage.removeItem('baaamo_customer');
+  ['name','phone','address','email'].forEach(id => document.getElementById(id).value = '');
+  Object.keys(cart).forEach(k => delete cart[k]);
+  showView('store');
+}
+function totals(){
+  let sub = 0; const lines = [];
+  for(const p of allProducts()){
+    const it = cart[p.id];
+    if(!it || it.kg <= 0) continue;
+    const line = it.kg * p.price;
+    sub += line; lines.push({p, it, line});
+  }
+  const del = sub === 0 ? 0 : sub >= fees.freeFrom ? 0 : sub >= 300 ? fees.fee2 : fees.fee1;
+  return {sub, del, total: sub + del, lines};
+}
+function orderRow(o){
+  const items = o.items.map(i => `${i.name} ${kgLabel(i.kg)}${i.pieces ? ` (${i.pieces} قطعة)` : ''}`).join('، ');
+  return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}<br><span class="muted">${items}</span></span><b>${o.total} ج</b></div>`;
+}
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function render(){
+  const q = document.getElementById('search').value.trim();
+  const list = allProducts()
+    .filter(p => (cat === 'all' || p.cat === cat) && (p.ar.includes(q) || (p.en || '').toLowerCase().includes(q.toLowerCase())));
+  document.getElementById('grid').innerHTML = list.map((p, i) => {
+    const it = item(p.id);
+    const name = lang === 'ar' ? p.ar : (p.en || p.ar);
+    const catName = T[lang][p.cat] || '';
+    return `<div class="card" style="animation-delay:${Math.min(i * 40, 400)}ms">
+      <div class="img-wrap">
+        <img src="${p.img || FALLBACK_IMG}" alt="${name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
+        <span class="badge fresh">${T[lang].fresh}</span>
+        <span class="badge" style="inset-inline-start:auto;inset-inline-end:10px">${catName}</span>
+      </div>
+      <div class="b">
+        <div class="name">${name}</div>
+        <div class="price">${p.price} ${T[lang].perKg}</div>
+        <div class="step">
+          <button aria-label="+" onclick="change('${p.id}','kg',${KG_STEP})">+</button>
+          <span>${kgLabel(it.kg)}</span>
+          <button aria-label="−" onclick="change('${p.id}','kg',-${KG_STEP})">−</button>
+        </div>
+        ${p.cat === 'poultry' ? `<div class="step pieces">
+          <button aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
+          <span>${it.pieces} ${T[lang].piece}</span>
+          <button aria-label="−" onclick="change('${p.id}','pieces',-1)">−</button>
+        </div>` : ''}
+        <div class="line-total">${it.kg > 0 ? '= ' + money(it.kg * p.price) : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('noResults').classList.toggle('hidden', list.length > 0);
+
+  const t = totals();
+  document.getElementById('cart').innerHTML = t.lines.length
+    ? t.lines.map(l => `<div class="row"><span>${lang === 'ar' ? l.p.ar : (l.p.en || l.p.ar)} — ${kgLabel(l.it.kg)}${l.it.pieces ? ` / ${l.it.pieces} ${T[lang].piece}` : ''}</span><b>${money(l.line)}</b></div>`).join('')
+    : `<p class="muted">${T[lang].empty}</p>`;
+  document.getElementById('sub').textContent = money(t.sub);
+  document.getElementById('del').textContent = money(t.del);
+  document.getElementById('tot').textContent = money(t.total);
+  document.getElementById('delNote').textContent = t.sub >= fees.freeFrom && t.sub > 0 ? T[lang].free
+    : (lang === 'ar' ? `التوصيل ${fees.fee1} ج، ومن 300 ج يبقى ${fees.fee2} ج، ومن ${fees.freeFrom} ج ببلاش`
+                     : `Delivery ${fees.fee1} EGP, ${fees.fee2} EGP from 300, free from ${fees.freeFrom}`);
+
+  // الشريط الثابت تحت + عداد السلة
+  const bar = document.getElementById('stickyBar');
+  bar.classList.toggle('show', t.lines.length > 0 && view !== 'cart');
+  document.getElementById('stickyTotal').textContent = money(t.total);
+  document.getElementById('stickyCount').textContent = t.lines.length
+    ? (lang === 'ar' ? `${t.lines.length} منتج في السلة` : `${t.lines.length} item(s) in cart`) : '';
+  const badge = document.getElementById('cartCount');
+  badge.textContent = t.lines.length;
+  badge.classList.toggle('hidden', t.lines.length === 0);
+
+  const ordersHtml = orders.length ? orders.slice().reverse().map(orderRow).join('')
+                                    : `<p class="muted">${T[lang].noOrders}</p>`;
+  document.getElementById('ordersList').innerHTML = ordersHtml;
+  document.getElementById('adminOrders').innerHTML = ordersHtml;
+  const today = new Date().toDateString();
+  document.getElementById('statSales').textContent =
+    money(orders.filter(o => new Date(o.at).toDateString() === today).reduce((s, o) => s + o.total, 0));
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('adminPrices').innerHTML = allProducts().map(p =>
+    `<div class="adminrow"><img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'">
+     <span class="nm">${lang === 'ar' ? p.ar : (p.en || p.ar)}</span>
+     <input type="number" value="${p.price}" onchange="setPrice('${p.id}',this.value)"><span class="muted">ج/كيلو</span></div>`).join('');
+  document.getElementById('fee1').value = fees.fee1;
+  document.getElementById('fee2').value = fees.fee2;
+  document.getElementById('freeFrom').value = fees.freeFrom;
+}
+
+function confirmFromBar(){
+  if(!totals().lines.length) return toast(lang === 'ar' ? 'السلة فاضية، اختار حاجة الأول' : 'Your cart is empty');
+  showView('cart');
+}
+function setPrice(id, v){
+  const n = parseFloat(v);
+  if(isNaN(n) || n < 0) return;
+  priceOverrides[id] = n;
+  save('baaamo_prices', priceOverrides);
+  render();
+}
+function addProduct(){
+  const name = document.getElementById('newName').value.trim();
+  const price = parseFloat(document.getElementById('newPrice').value);
+  if(!name || isNaN(price)) return toast(lang === 'ar' ? 'اكتب اسم المنتج وسعره' : 'Enter product name and price');
+  customProducts.push({id:'custom-' + Date.now(), cat:document.getElementById('newCat').value,
+    ar:name, en:name, price, img:document.getElementById('newImg').value.trim() || FALLBACK_IMG});
+  save('baaamo_custom_products', customProducts);
+  document.getElementById('newName').value = '';
+  document.getElementById('newPrice').value = '';
+  document.getElementById('newImg').value = '';
+  render();
+  toast(lang === 'ar' ? 'المنتج اتضاف وظهر في المتجر ✅' : 'Product added ✅');
+}
+function saveFees(){
+  fees = {fee1: parseFloat(document.getElementById('fee1').value) || 0,
+          fee2: parseFloat(document.getElementById('fee2').value) || 0,
+          freeFrom: parseFloat(document.getElementById('freeFrom').value) || 500};
+  save('baaamo_fees', fees);
+  render();
+  toast(lang === 'ar' ? 'اتحفظت ✅' : 'Saved ✅');
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? 'ليلي 🌙' : 'نهاري ☀️';
+}
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langAr').classList.toggle('on', l === 'ar');
+  document.getElementById('langEn').classList.toggle('on', l === 'en');
+  document.getElementById('slogan').textContent = l === 'ar' ? 'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك' : 'Too lazy to go out? Baaamo brings the whole market to you';
+  document.getElementById('heroSub').textContent = l === 'ar' ? 'اطلب من مكانك، وإحنا نجهّز ونوصّل جوّه المدينة' : 'Order from home, we prepare and deliver within the city';
+  document.getElementById('heroBadge').textContent = l === 'ar' ? '🛒 توصيل جوّه المدينة — الدفع عند الاستلام' : '🛒 Delivery within the city — cash on delivery';
+  document.getElementById('footerSlogan').textContent = document.getElementById('slogan').textContent;
+  document.getElementById('search').placeholder = l === 'ar' ? 'دوّر... طماطم، فراخ بلدي' : 'Search... tomatoes, baladi chicken';
+  document.getElementById('name').placeholder = l === 'ar' ? 'الاسم' : 'Name';
+  document.getElementById('phone').placeholder = l === 'ar' ? 'رقم الموبايل' : 'Mobile number';
+  document.getElementById('address').placeholder = l === 'ar' ? 'العنوان بالتفصيل' : 'Full address';
+  document.getElementById('email').placeholder = l === 'ar' ? 'الإيميل (اختياري)' : 'Email (optional)';
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T[l][e.dataset.i18n]);
+  render();
+}
+function order(){
+  const t = totals();
+  const name = document.getElementById('name').value.trim(),
+        phone = document.getElementById('phone').value.trim(),
+        address = document.getElementById('address').value.trim(),
+        email = document.getElementById('email').value.trim();
+  if(!t.lines.length) return toast(lang === 'ar' ? 'السلة فاضية' : 'Cart is empty');
+  if(!name || !phone || !address) return toast(lang === 'ar' ? 'اكتب الاسم والموبايل والعنوان' : 'Fill name, phone and address');
+  save('baaamo_customer', {name, phone, address, email});
+  orders.push({at: Date.now(), total: t.total, customer:{name, phone, address},
+    items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, line: l.line}))});
+  save('baaamo_orders', orders);
+  const lines = t.lines.map(l => `- ${l.p.ar}: ${kgLabel(l.it.kg)}${l.it.pieces ? ` (${l.it.pieces} قطعة)` : ''} = ${l.line} ج`).join('\n');
+  const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
+  window.open('https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+  render();
+}
+
+try{
+  const c = load('baaamo_customer', null);
+  if(c){
+    document.getElementById('name').value = c.name || '';
+    document.getElementById('phone').value = c.phone || '';
+    document.getElementById('address').value = c.address || '';
+    document.getElementById('email').value = c.email || '';
+  }
+}catch(e){}
+render();
