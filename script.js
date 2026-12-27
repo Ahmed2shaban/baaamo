@@ -20,6 +20,9 @@ const PRODUCTS = [
  {id:'duck', cat:'poultry', ar:'بط', en:'Duck', price:175, img:'https://kids.spcaeducation.org.nz/UserFiles/spcakidseducation/Image/magdalena-smolnicka-t15aAVGglwE-unsplash.jpg'},
  {id:'goose', cat:'poultry', ar:'وز', en:'Goose', price:185, img:'https://liza.ua/wp-content/uploads/2021/02/lukas-boekhout-byy42etlmc4-unsplash.jpg'},
  {id:'turkey', cat:'poultry', ar:'رومي', en:'Turkey', price:210, img:'https://bworldonline.com/wp-content/uploads/2022/11/mark-olsen-wo39JBLqzo8-unsplash-1536x1024.jpg'},
+ {id:'orak', cat:'poultry', pieces:false, ar:'أوراك', en:'Chicken Leg Quarters', price:127, img:'https://www.halalfreshmeatz.com/images/chicken_leg_quarters.png'},
+ {id:'banieh', cat:'poultry', pieces:false, ar:'بانيه', en:'Chicken Breast Fillet', price:242, img:'https://albarakahmeats.com/wp-content/uploads/2022/06/chicken-breast-fillet.jpg'},
+ {id:'kabd', cat:'poultry', pieces:false, ar:'كبد وقوانص', en:'Chicken Liver & Gizzards', price:112, img:'https://pantry-uploads-314694590912.s3.us-east-1.amazonaws.com/images/produce/chicken-livers-and-gizzards-mxgabbgd-full.jpg'},
 ];
 const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
 // ===== الرقم السري (PIN) بتاع دخول «إدارة المحل» =====
@@ -32,7 +35,7 @@ const ADMIN_PIN = '1234';
 // وأي إيميل تاني عميل عادي من غير داشبورد. لو الإملاء مختلف عدّله من هنا.
 const ADMIN_EMAIL = '2ahmed2shaban3@gmail.com';
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80';
-const KG_STEP = 0.5; // الكمية بتزيد وتنقص بالنص كيلو
+const KG_STEP = 0.5; // الخضار والفاكهة من نص كيلو، والطيور من كيلو كامل وبعدها بالنص
 
 function load(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? d; }catch(e){ return d; } }
 function save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
@@ -56,8 +59,8 @@ function allProducts(){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ خضار وفاكهة بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — الخضار والفاكهة بالنص كيلو، والطيور من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Veg & fruit by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — veg & fruit by half kilo, poultry from 1 kg, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -75,7 +78,15 @@ function money(n){ return (Math.round(n * 100) / 100).toLocaleString(lang === 'a
 function item(id){ if(!cart[id]) cart[id] = {kg:0, pieces:0}; return cart[id]; }
 function change(id, field, d){
   const it = item(id);
-  it[field] = Math.max(0, +(it[field] + d).toFixed(2));
+  const prod = allProducts().find(x => x.id === id);
+  if(field === 'kg' && prod && prod.cat === 'poultry'){
+    // الطيور: أول دوسة زائد = كيلو كامل، مفيش نص كيلو، وبعدها كيلو ونص، اتنين...
+    if(it.kg === 0 && d > 0) it.kg = 1;
+    else if(it.kg <= 1 && d < 0) it.kg = 0;
+    else it.kg = Math.max(0, +(it.kg + d).toFixed(2));
+  }else{
+    it[field] = Math.max(0, +(it[field] + d).toFixed(2));
+  }
   updateCard(id);   // حدّث الكارت ده بس، من غير إعادة رسم الصفحة
   updateTotalsUI();
 }
@@ -249,7 +260,7 @@ function render(){
           <span class="qty-kg">${kgLabel(it.kg)}</span>
           <button type="button" aria-label="−" onclick="change('${p.id}','kg',-${KG_STEP})">−</button>
         </div>
-        ${p.cat === 'poultry' ? `<div class="step pieces">
+        ${p.cat === 'poultry' && p.pieces !== false ? `<div class="step pieces">
           <button type="button" aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
           <span class="qty-pieces">${it.pieces} ${T[lang].piece}</span>
           <button type="button" aria-label="−" onclick="change('${p.id}','pieces',-1)">−</button>
