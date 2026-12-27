@@ -89,7 +89,7 @@ input:focus,select:focus{border-color:var(--green)}
 .bigbtn{cursor:pointer;width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-size:18px;font-weight:900;margin-top:12px;box-shadow:0 8px 22px rgba(31,157,77,.4);transition:transform .15s}
 .bigbtn:hover{transform:translateY(-2px)}
 .bigbtn:active{transform:scale(.98)}
-.adminrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.adminrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .adminrow img{width:46px;height:46px;border-radius:10px;object-fit:cover}
 .adminrow .nm{flex:1;font-weight:800}
 .adminrow input{width:110px;margin:0}
@@ -152,3 +152,8 @@ footer p{margin:8px 0}
 .note-label{display:block;font-weight:800;font-size:17px;margin:16px 0 4px}
 textarea{width:100%;min-height:150px;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--input);color:var(--text);margin:6px 0 10px;font-size:17px;line-height:1.7;outline:none;font-family:inherit;resize:vertical}
 textarea:focus{border-color:var(--green)}
+
+.remove-btn{cursor:pointer;border:1px solid #c0392b;background:transparent;color:#e74c3c;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+.remove-btn:hover{background:#c0392b;color:#fff}
+.restore-btn{cursor:pointer;border:1px solid var(--green);background:transparent;color:var(--green2,var(--green));border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+.restore-btn:hover{background:var(--green);color:#fff}
