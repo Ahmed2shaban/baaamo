@@ -22,6 +22,11 @@ const PRODUCTS = [
  {id:'turkey', cat:'poultry', ar:'رومي', en:'Turkey', price:210, img:'https://bworldonline.com/wp-content/uploads/2022/11/mark-olsen-wo39JBLqzo8-unsplash-1536x1024.jpg'},
 ];
 const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
+// ===== الرقم السري (PIN) بتاع دخول «إدارة المحل» =====
+// غيّره من هنا: حط الرقم اللي انت عايزه مكان 1234 بين علامتين التنصيص،
+// وبعدين ارفع ملف script.js على GitHub تاني. الدخول: دوس على لوجو «بااامو»
+// 5 دوسات ورا بعض، أو افتح اللينك وآخره ?admin=1
+const ADMIN_PIN = '1234';
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80';
 const KG_STEP = 0.5; // الكمية بتزيد وتنقص بالنص كيلو
 
@@ -32,6 +37,7 @@ let priceOverrides = load('baaamo_prices', {});
 let customProducts = load('baaamo_custom_products', []);
 let fees = load('baaamo_fees', {fee1:10, fee2:5, freeFrom:500});
 let orders = load('baaamo_orders', []);
+let isAdmin = load('baaamo_admin', false) === true; // دخول الإدارة محفوظ على جهاز صاحب المحل بس
 
 function allProducts(){
   return PRODUCTS.concat(customProducts).map(p =>
@@ -41,8 +47,8 @@ function allProducts(){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -79,11 +85,57 @@ function updateCard(id){
 }
 function filterCat(c){ cat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); render(); }
 function showView(v){
+  if(v === 'admin' && !isAdmin){ promptPin(); return; } // الداشبورد لصاحب المحل بس
   view = v;
   document.querySelectorAll('.tab[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   ['store','cart','orders','admin'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
   window.scrollTo({top:0, behavior:'smooth'});
   render();
+}
+// ===== دخول الإدارة السري: 5 دوسات على اللوجو أو ?admin=1، وبعدها الـ PIN =====
+let logoTaps = 0, logoTapTimer;
+function logoTap(){
+  logoTaps++;
+  clearTimeout(logoTapTimer);
+  logoTapTimer = setTimeout(() => logoTaps = 0, 2000);
+  if(logoTaps >= 5){
+    logoTaps = 0;
+    if(isAdmin) showView('admin'); else promptPin();
+  }
+}
+function promptPin(){
+  document.getElementById('pinOverlay').classList.remove('hidden');
+  const inp = document.getElementById('pinInput');
+  inp.value = '';
+  setTimeout(() => inp.focus(), 50);
+}
+function closePin(){ document.getElementById('pinOverlay').classList.add('hidden'); }
+function submitPin(){
+  // بنحوّل الأرقام العربية (١٢٣٤) لإنجليزية عشان الـ PIN يشتغل بأي كيبورد
+  const pin = document.getElementById('pinInput').value.trim()
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  if(pin === ADMIN_PIN){
+    isAdmin = true;
+    save('baaamo_admin', true);
+    closePin();
+    applyAdminUI();
+    showView('admin');
+    toast(lang === 'ar' ? 'أهلًا بيك يا صاحب المحل 👋' : 'Welcome, boss 👋');
+  }else{
+    toast(T[lang].pinWrong);
+    document.getElementById('pinInput').value = '';
+  }
+}
+function adminLogout(){
+  isAdmin = false;
+  localStorage.removeItem('baaamo_admin');
+  applyAdminUI();
+  showView('store');
+}
+function applyAdminUI(){
+  document.getElementById('adminTab').classList.toggle('hidden', !isAdmin);
+  if(!isAdmin && view === 'admin') showView('store');
 }
 function logout(){
   localStorage.removeItem('baaamo_customer');
@@ -180,6 +232,7 @@ function renderOrdersAdmin(){
   const ordersHtml = orders.length ? orders.slice().reverse().map(orderRow).join('')
                                     : `<p class="muted">${T[lang].noOrders}</p>`;
   document.getElementById('ordersList').innerHTML = ordersHtml;
+  if(!isAdmin) return; // العميل العادي آخره طلباته هو بس، مفيش داشبورد
   document.getElementById('adminOrders').innerHTML = ordersHtml;
   const today = new Date().toDateString();
   document.getElementById('statSales').textContent =
@@ -199,6 +252,7 @@ function confirmFromBar(){
   showView('cart');
 }
 function setPrice(id, v){
+  if(!isAdmin) return;
   const n = parseFloat(v);
   if(isNaN(n) || n < 0) return;
   priceOverrides[id] = n;
@@ -206,6 +260,7 @@ function setPrice(id, v){
   render();
 }
 function addProduct(){
+  if(!isAdmin) return;
   const name = document.getElementById('newName').value.trim();
   const price = parseFloat(document.getElementById('newPrice').value);
   if(!name || isNaN(price)) return toast(lang === 'ar' ? 'اكتب اسم المنتج وسعره' : 'Enter product name and price');
@@ -219,6 +274,7 @@ function addProduct(){
   toast(lang === 'ar' ? 'المنتج اتضاف وظهر في المتجر ✅' : 'Product added ✅');
 }
 function saveFees(){
+  if(!isAdmin) return;
   fees = {fee1: parseFloat(document.getElementById('fee1').value) || 0,
           fee2: parseFloat(document.getElementById('fee2').value) || 0,
           freeFrom: parseFloat(document.getElementById('freeFrom').value) || 500};
@@ -275,4 +331,8 @@ try{
     document.getElementById('email').value = c.email || '';
   }
 }catch(e){}
+applyAdminUI();
 render();
+if(new URLSearchParams(location.search).get('admin') === '1'){
+  if(isAdmin) showView('admin'); else promptPin();
+}

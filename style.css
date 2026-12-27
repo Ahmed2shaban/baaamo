@@ -129,3 +129,12 @@ footer p{margin:8px 0}
   .sticky-btn{padding:15px 24px;font-size:16px}
   .sticky-total{font-size:21px}
 }
+
+/* ===== دخول الإدارة (PIN) ===== */
+.logo{cursor:pointer;user-select:none;-webkit-user-select:none}
+.pin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pin-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;width:100%;max-width:340px;text-align:center;box-shadow:var(--shadow)}
+.pin-box h2{margin:0 0 6px}
+.pin-box input{text-align:center;font-size:24px;letter-spacing:8px;margin:14px 0}
+.pin-cancel{margin-top:12px}
+.admin-exit{margin-bottom:14px}

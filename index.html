@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور بلدي، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="topbar">
-  <div class="logo">بااامو<span class="logo-dot">.</span></div>
+  <div class="logo" id="logo" onclick="logoTap()" title="بااامو">بااامو<span class="logo-dot">.</span></div>
   <div class="top-actions">
     <div class="langseg" role="group" aria-label="Language">
       <button id="langEn" onclick="setLang('en')">English</button>
@@ -39,7 +39,7 @@
     <button class="tab on" data-view="store" onclick="showView('store')"><span data-i18n="store">المتجر</span></button>
     <button class="tab" data-view="cart" onclick="showView('cart')"><span data-i18n="cart">السلة</span><span class="count-badge hidden" id="cartCount">0</span></button>
     <button class="tab" data-view="orders" onclick="showView('orders')"><span data-i18n="myOrders">طلباتي</span></button>
-    <button class="tab" data-view="admin" onclick="showView('admin')"><span data-i18n="admin">إدارة المحل</span></button>
+    <button class="tab hidden" id="adminTab" data-view="admin" onclick="showView('admin')"><span data-i18n="admin">إدارة المحل</span></button>
     <button class="tab plain" onclick="logout()"><span data-i18n="logout">خروج</span></button>
   </nav>
 
@@ -87,6 +87,7 @@
   <section id="view-admin" class="view hidden">
     <div class="panel">
       <h2 data-i18n="admin">إدارة المحل</h2>
+      <button class="pill admin-exit" onclick="adminLogout()" data-i18n="adminExit">خروج من وضع الإدارة</button>
       <div class="stats">
         <span class="stat"><span data-i18n="todaySales">مبيعات النهارده</span><b id="statSales">0 ج</b></span>
         <span class="stat"><span data-i18n="ordersCount">عدد الطلبات</span><b id="statOrders">0</b></span>
@@ -140,8 +141,19 @@
   <button class="sticky-btn" onclick="confirmFromBar()" data-i18n="confirmShort">أكّد الطلب</button>
 </div>
 
+<div class="pin-overlay hidden" id="pinOverlay" onclick="if(event.target===this)closePin()">
+  <div class="pin-box" role="dialog" aria-modal="true">
+    <h2 data-i18n="pinTitle">دخول الإدارة</h2>
+    <p class="muted" data-i18n="pinHint">اكتب الرقم السري بتاع صاحب المحل</p>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"
+      onkeydown="if(event.key==='Enter')submitPin()">
+    <button class="bigbtn" onclick="submitPin()" data-i18n="pinEnter">ادخل</button>
+    <button class="pill pin-cancel" onclick="closePin()" data-i18n="pinCancel">إلغاء</button>
+  </div>
+</div>
+
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
