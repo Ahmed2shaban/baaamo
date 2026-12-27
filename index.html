@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
+<style>
+:root{--bg:#f4fbf5;--card:#fff;--text:#14532d;--muted:#4b6b52;--green:#16a34a;--dark:#166534;--line:#d7ecd9}
+body.dark{--bg:#0b1f12;--card:#12301d;--text:#e7f7ea;--muted:#a9cbb1;--line:#1f4a2c}
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-size:28px;font-weight:900;color:var(--green)}
+button{cursor:pointer;border:0;border-radius:999px;padding:8px 14px;background:var(--green);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{background:linear-gradient(rgba(20,83,45,.72),rgba(20,83,45,.72)),url('https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1400&q=80') center/cover;color:#fff;text-align:center;padding:56px 16px}
+.hero h1{font-size:52px;margin:0}
+.hero p{font-size:22px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
+.card .b{padding:12px}
+.price{color:var(--green);font-weight:900}
+.step{display:flex;align-items:center;gap:10px;margin-top:8px}
+.step button{width:34px;height:34px;padding:0;font-size:18px}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);margin:5px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.total{font-size:20px;font-weight:900}
+footer{text-align:center;color:var(--muted);padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">بااامو</div>
+  <div>
+    <button class="ghost" onclick="toggleLang()" id="langBtn">English</button>
+    <button class="ghost" onclick="toggleTheme()" id="themeBtn">ليلي 🌙</button>
+  </div>
+</header>
+<section class="hero">
+  <h1>بااامو</h1>
+  <p id="slogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
+  <p id="heroSub">خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب من مكانك والدفع عند الاستلام</p>
+</section>
+<main>
+  <div class="tabs">
+    <button onclick="filterCat('all')" data-i18n="all">الكل</button>
+    <button class="ghost" onclick="filterCat('veg')" data-i18n="veg">خضار</button>
+    <button class="ghost" onclick="filterCat('fruit')" data-i18n="fruit">فاكهة</button>
+    <button class="ghost" onclick="filterCat('poultry')" data-i18n="poultry">فراخ وطيور</button>
+  </div>
+  <input id="search" placeholder="دوّر... طماطم، فراخ بلدي" oninput="render()">
+  <div class="grid" id="grid"></div>
+
+  <section class="panel">
+    <h2 data-i18n="cart">السلة</h2>
+    <div id="cart"></div>
+    <div class="row"><span data-i18n="subtotal">المجموع</span><b id="sub">0 ج</b></div>
+    <div class="row"><span data-i18n="delivery">التوصيل</span><b id="del">0 ج</b></div>
+    <div class="row total"><span data-i18n="total">الإجمالي (الدفع عند الاستلام)</span><b id="tot">0 ج</b></div>
+    <p id="delNote" style="color:var(--muted)"></p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="yourData">بياناتك</h2>
+    <input id="name" placeholder="الاسم">
+    <input id="phone" placeholder="رقم الموبايل" inputmode="tel">
+    <input id="address" placeholder="العنوان بالتفصيل">
+    <input id="email" placeholder="الإيميل (اختياري)">
+    <button style="width:100%;padding:14px;font-size:18px" onclick="order()" data-i18n="confirm">أكّد الطلب على واتساب</button>
+  </section>
+</main>
+<footer>بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</footer>
+<script>
+// ===== الأسعار والمنتجات هنا: عدّل السعر من الرقم اللي جنب price =====
+// عشان تضيف منتج جديد: انسخ أي سطر من اللي تحت، غيّر الاسم والسعر والصورة،
+// وهو هيظهر في الموقع تلقائيًا. cat: veg=خضار, fruit=فاكهة, poultry=فراخ وطيور
+const PRODUCTS = [
+ {id:'tomato', cat:'veg', ar:'طماطم', en:'Tomatoes', price:17, img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&q=80'},
+ {id:'cucumber', cat:'veg', ar:'خيار', en:'Cucumber', price:22, img:'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600&q=80'},
+ {id:'potato', cat:'veg', ar:'بطاطس', en:'Potatoes', price:20, img:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80'},
+ {id:'onion', cat:'veg', ar:'بصل', en:'Onions', price:25, img:'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=600&q=80'},
+ {id:'carrot', cat:'veg', ar:'جزر', en:'Carrots', price:18, img:'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600&q=80'},
+ {id:'pepper', cat:'veg', ar:'فلفل', en:'Peppers', price:32, img:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600&q=80'},
+ {id:'banana', cat:'fruit', ar:'موز', en:'Bananas', price:35, img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80'},
+ {id:'apple', cat:'fruit', ar:'تفاح', en:'Apples', price:65, img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80'},
+ {id:'orange', cat:'fruit', ar:'برتقال', en:'Oranges', price:25, img:'https://images.unsplash.com/photo-1547514701-42782101795e?w=600&q=80'},
+ {id:'grapes', cat:'fruit', ar:'عنب', en:'Grapes', price:55, img:'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80'},
+ {id:'chicken', cat:'poultry', ar:'فراخ بيضاء (وزارة)', en:'White Chicken', price:122, img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&q=80'},
+ {id:'baladi', cat:'poultry', ar:'فراخ بلدي', en:'Baladi Chicken', price:165, img:'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600&q=80'},
+ {id:'pigeon', cat:'poultry', ar:'حمام', en:'Pigeons', price:190, img:'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80'},
+ {id:'duck', cat:'poultry', ar:'بط', en:'Duck', price:175, img:'https://images.unsplash.com/photo-1555169062-013468b47731?w=600&q=80'},
+ {id:'goose', cat:'poultry', ar:'وز', en:'Goose', price:185, img:'https://images.unsplash.com/photo-1557401622-cfc0aa5d146c?w=600&q=80'},
+ {id:'turkey', cat:'poultry', ar:'رومي', en:'Turkey', price:210, img:'https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=600&q=80'},
+];
+const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
+const cart = {}; // id -> {kg, pieces}
+let cat = 'all', lang = 'ar';
+const T = {
+ ar:{all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',cart:'السلة',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من فوق',free:'التوصيل ببلاش 🎉',addMore:'زوّد طلبك عشان التوصيل يقل: من 300 ج التوصيل 5 ج، ومن 500 ج ببلاش'},
+ en:{all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',cart:'Cart',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',addMore:'Delivery: 5 EGP from 300, free from 500'}
+};
+function item(id){ if(!cart[id]) cart[id]={kg:0,pieces:0}; return cart[id]; }
+function change(id,field,d){ const it=item(id); it[field]=Math.max(0,+(it[field]+d).toFixed(2)); render(); }
+function filterCat(c){ cat=c; render(); }
+function totals(){
+  let sub=0; const lines=[];
+  for(const p of PRODUCTS){ const it=cart[p.id]; if(!it||it.kg<=0) continue;
+    const line=it.kg*p.price; sub+=line;
+    lines.push({p,it,line}); }
+  const del = sub===0?0 : sub>=500?0 : sub>=300?5 : 10;
+  return {sub,del,total:sub+del,lines};
+}
+function render(){
+  const q=document.getElementById('search').value.trim();
+  document.getElementById('grid').innerHTML = PRODUCTS
+    .filter(p=>(cat==='all'||p.cat===cat) && (p.ar.includes(q)||p.en.toLowerCase().includes(q.toLowerCase())))
+    .map(p=>{ const it=item(p.id); const name=lang==='ar'?p.ar:p.en;
+      return `<div class="card"><img src="${p.img}" alt="${name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80'">
+      <div class="b"><b>${name}</b><div class="price">${p.price} ${T[lang].perKg}</div>
+      <div class="step"><button onclick="change('${p.id}','kg',1)">+</button><span>${it.kg} ${T[lang].kg}</span><button onclick="change('${p.id}','kg',-1)">−</button></div>
+      ${p.cat==='poultry'?`<div class="step"><button onclick="change('${p.id}','pieces',1)">+</button><span>${it.pieces} ${T[lang].piece}</span><button onclick="change('${p.id}','pieces',-1)">−</button></div>`:''}
+      </div></div>`;}).join('');
+  const t=totals();
+  document.getElementById('cart').innerHTML = t.lines.length
+    ? t.lines.map(l=>`<div class="row"><span>${lang==='ar'?l.p.ar:l.p.en} — ${l.it.kg} ${T[lang].kg}${l.it.pieces?` / ${l.it.pieces} ${T[lang].piece}`:''}</span><b>${l.line} ج</b></div>`).join('')
+    : `<p style="color:var(--muted)">${T[lang].empty}</p>`;
+  document.getElementById('sub').textContent=t.sub+' ج';
+  document.getElementById('del').textContent=t.del+' ج';
+  document.getElementById('tot').textContent=t.total+' ج';
+  document.getElementById('delNote').textContent = t.sub>=500?T[lang].free:T[lang].addMore;
+}
+function toggleTheme(){ document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'نهاري ☀️':'ليلي 🌙'; }
+function toggleLang(){ lang = lang==='ar'?'en':'ar';
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('langBtn').textContent=lang==='ar'?'English':'عربي';
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T[lang][e.dataset.i18n]);
+  render(); }
+function order(){
+  const t=totals();
+  const name=document.getElementById('name').value.trim(),
+        phone=document.getElementById('phone').value.trim(),
+        address=document.getElementById('address').value.trim(),
+        email=document.getElementById('email').value.trim();
+  if(!t.lines.length) return alert(lang==='ar'?'السلة فاضية':'Cart is empty');
+  if(!name||!phone||!address) return alert(lang==='ar'?'اكتب الاسم والموبايل والعنوان':'Fill name, phone and address');
+  localStorage.setItem('baaamo_customer', JSON.stringify({name,phone,address,email}));
+  const lines=t.lines.map(l=>`- ${l.p.ar}: ${l.it.kg} كيلو${l.it.pieces?` (${l.it.pieces} قطعة)`:''} = ${l.line} ج`).join('\n');
+  const msg=`طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email?`\nالإيميل: ${email}`:''}`;
+  window.open('https://wa.me/'+SHOP_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+}
+try{ const c=JSON.parse(localStorage.getItem('baaamo_customer')||'null');
+  if(c){ name.value=c.name||''; phone.value=c.phone||''; address.value=c.address||''; email.value=c.email||''; } }catch(e){}
+render();
+</script>
+</body>
+</html>
