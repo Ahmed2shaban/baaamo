@@ -24,7 +24,7 @@ const PRODUCTS = [
  {id:'banieh', cat:'poultry', pieces:false, ar:'بانيه', en:'Chicken Breast Fillet', price:242, img:'https://albarakahmeats.com/wp-content/uploads/2022/06/chicken-breast-fillet.jpg'},
  {id:'kabd', cat:'poultry', pieces:false, ar:'كبد وقوانص', en:'Chicken Liver & Gizzards', price:112, img:'https://pantry-uploads-314694590912.s3.us-east-1.amazonaws.com/images/produce/chicken-livers-and-gizzards-mxgabbgd-full.jpg'},
 ];
-const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
+const SHOP_WHATSAPP = '201149954524'; // رقم واتساب المحل اللي بتوصله الطلبات
 // ===== الرقم السري (PIN) بتاع دخول «إدارة المحل» =====
 // غيّره من هنا: حط الرقم اللي انت عايزه مكان 1234 بين علامتين التنصيص،
 // وبعدين ارفع ملف script.js على GitHub تاني. الدخول: دوس على لوجو «بااامو»
