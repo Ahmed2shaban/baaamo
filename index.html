@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور بلدي، اطلب بالكيلو والدفع عند الاستلام.">
+<meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
 <link rel="stylesheet" href="style.css?v=6">
 </head>
@@ -28,6 +28,8 @@
     <div class="hero-chips">
       <span class="chip" data-i18n="chipFresh">🥬 خضار وفاكهة فريش</span>
       <span class="chip" data-i18n="chipPoultry">🐔 فراخ وطيور بلدي</span>
+      <span class="chip" data-i18n="chipMeat">🥩 لحوم بلدي</span>
+      <span class="chip" data-i18n="chipFish">🐟 أسماك فريش</span>
       <span class="chip" data-i18n="chipHalf">⚖️ اطلب بالنص كيلو</span>
       <span class="chip" data-i18n="chipFree">🚚 توصيل ببلاش من 500 ج</span>
     </div>
@@ -65,10 +67,12 @@
       <button class="cat" data-cat="veg" onclick="filterCat('veg')" data-i18n="veg">خضار</button>
       <button class="cat" data-cat="fruit" onclick="filterCat('fruit')" data-i18n="fruit">فاكهة</button>
       <button class="cat" data-cat="poultry" onclick="filterCat('poultry')" data-i18n="poultry">فراخ وطيور</button>
+      <button class="cat" data-cat="meat" onclick="filterCat('meat')" data-i18n="meat">لحوم</button>
+      <button class="cat" data-cat="fish" onclick="filterCat('fish')" data-i18n="fish">أسماك</button>
     </div>
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input class="search" id="search" placeholder="دوّر... طماطم، فراخ بلدي" oninput="render()">
+      <input class="search" id="search" placeholder="دوّر... طماطم، فراخ بلدي، لحمة، بلطي" oninput="render()">
     </div>
     <div class="grid" id="grid"></div>
     <p class="muted empty-note hidden" id="noResults" data-i18n="noResults">مفيش منتجات مطابقة لبحثك</p>
@@ -131,6 +135,8 @@
         <option value="veg">خضار</option>
         <option value="fruit">فاكهة</option>
         <option value="poultry">فراخ وطيور</option>
+        <option value="meat">لحوم</option>
+        <option value="fish">أسماك</option>
       </select>
       <input id="newImg" placeholder="لينك صورة (اختياري)">
       <button class="bigbtn" onclick="addProduct()" data-i18n="add">ضيف المنتج</button>
@@ -151,7 +157,7 @@
 <footer>
   <div class="footer-logo">بااامو<span class="logo-dot">.</span></div>
   <p id="footerSlogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
-  <p class="muted" data-i18n="footerNote">خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.</p>
+  <p class="muted" data-i18n="footerNote">خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.</p>
   <p class="muted" data-i18n="footerDelivery">التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.</p>
 </footer>
 
@@ -177,6 +183,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
