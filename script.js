@@ -27,6 +27,10 @@ const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي
 // وبعدين ارفع ملف script.js على GitHub تاني. الدخول: دوس على لوجو «بااامو»
 // 5 دوسات ورا بعض، أو افتح اللينك وآخره ?admin=1
 const ADMIN_PIN = '1234';
+// ===== إيميل الـ admin (صاحب المحل) =====
+// اللي يسجل دخول بالإيميل ده (مع الـ PIN بتاعه) يظهر له تاب «إدارة المحل»،
+// وأي إيميل تاني عميل عادي من غير داشبورد. لو الإملاء مختلف عدّله من هنا.
+const ADMIN_EMAIL = '2ahmed2shaban3@gmail.com';
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80';
 const KG_STEP = 0.5; // الكمية بتزيد وتنقص بالنص كيلو
 
@@ -37,7 +41,12 @@ let priceOverrides = load('baaamo_prices', {});
 let customProducts = load('baaamo_custom_products', []);
 let fees = load('baaamo_fees', {fee1:10, fee2:5, freeFrom:500});
 let orders = load('baaamo_orders', []);
-let isAdmin = load('baaamo_admin', false) === true; // دخول الإدارة محفوظ على جهاز صاحب المحل بس
+let customer = load('baaamo_customer', null);
+let isAdmin = false; // بيتحسب من إيميل اللي سجل دخول: إيميل صاحب المحل بس
+function computeAdmin(){
+  isAdmin = !!(customer && (customer.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()
+               && sessionStorage.getItem('baaamo_admin_off') !== '1');
+}
 
 function allProducts(){
   return PRODUCTS.concat(customProducts).map(p =>
@@ -47,8 +56,8 @@ function allProducts(){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ اطلب بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Order by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — order by kilo or half kilo, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -100,7 +109,7 @@ function logoTap(){
   logoTapTimer = setTimeout(() => logoTaps = 0, 2000);
   if(logoTaps >= 5){
     logoTaps = 0;
-    if(isAdmin) showView('admin'); else promptPin();
+    if(isAdmin) showView('admin'); else if(customer && (customer.email||'').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) promptPin();
   }
 }
 function promptPin(){
@@ -115,9 +124,9 @@ function submitPin(){
   const pin = document.getElementById('pinInput').value.trim()
     .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
     .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-  if(pin === ADMIN_PIN){
-    isAdmin = true;
-    save('baaamo_admin', true);
+  if(pin === ADMIN_PIN && customer && (customer.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()){
+    sessionStorage.removeItem('baaamo_admin_off');
+    computeAdmin();
     closePin();
     applyAdminUI();
     showView('admin');
@@ -128,20 +137,71 @@ function submitPin(){
   }
 }
 function adminLogout(){
-  isAdmin = false;
-  localStorage.removeItem('baaamo_admin');
+  sessionStorage.setItem('baaamo_admin_off', '1');
+  computeAdmin();
   applyAdminUI();
   showView('store');
+  toast(lang === 'ar' ? 'خرجت من وضع الإدارة. دوس على اللوجو 5 مرات عشان ترجع' : 'Admin mode off. Tap the logo 5 times to return');
 }
 function applyAdminUI(){
   document.getElementById('adminTab').classList.toggle('hidden', !isAdmin);
   if(!isAdmin && view === 'admin') showView('store');
 }
+// ===== تسجيل الدخول بـ Gmail + PIN (محلي على الجهاز) =====
+function normDigits(v){
+  return v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+          .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+function pinHash(v){ let x = 5381; for(const ch of v) x = ((x << 5) + x + ch.charCodeAt(0)) >>> 0; return String(x); }
+function doLogin(){
+  const name = document.getElementById('loginName').value.trim();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const phone = normDigits(document.getElementById('loginPhone').value.trim());
+  const address = document.getElementById('loginAddress').value.trim();
+  const pin = normDigits(document.getElementById('loginPin').value.trim());
+  if(!name) return toast(lang === 'ar' ? 'اكتب اسمك' : 'Enter your name');
+  if(!/^[^\s@]+@gmail\.com$/.test(email)) return toast(lang === 'ar' ? 'اكتب Gmail صح، آخره @gmail.com' : 'Enter a valid @gmail.com address');
+  if(!phone) return toast(lang === 'ar' ? 'اكتب رقم الموبايل' : 'Enter your mobile number');
+  if(!address) return toast(lang === 'ar' ? 'اكتب العنوان' : 'Enter your address');
+  if(pin.length < 4) return toast(lang === 'ar' ? 'الكود السري 4 أرقام أو أكتر' : 'PIN must be at least 4 characters');
+  customer = {name, email, phone, address, pin: pinHash(pin)};
+  save('baaamo_customer', customer);
+  sessionStorage.removeItem('baaamo_admin_off');
+  enterSite();
+  toast(isAdmin ? (lang === 'ar' ? 'أهلًا بيك يا صاحب المحل 👋' : 'Welcome, boss 👋')
+                : (lang === 'ar' ? 'أهلًا بيك في بااامو 👋' : 'Welcome to Baaamo 👋'));
+}
+function enterSite(){
+  computeAdmin();
+  document.getElementById('loginOverlay').classList.add('hidden');
+  if(customer){
+    document.getElementById('name').value = customer.name || '';
+    document.getElementById('phone').value = customer.phone || '';
+    document.getElementById('address').value = customer.address || '';
+    document.getElementById('email').value = customer.email || '';
+  }
+  applyAdminUI();
+  showView('store');
+}
+function requireLogin(){
+  document.getElementById('loginOverlay').classList.remove('hidden');
+  if(customer){
+    document.getElementById('loginName').value = customer.name || '';
+    document.getElementById('loginEmail').value = customer.email || '';
+    document.getElementById('loginPhone').value = customer.phone || '';
+    document.getElementById('loginAddress').value = customer.address || '';
+  }
+}
 function logout(){
   localStorage.removeItem('baaamo_customer');
-  ['name','phone','address','email'].forEach(id => document.getElementById(id).value = '');
+  sessionStorage.removeItem('baaamo_admin_off');
+  customer = null;
+  computeAdmin();
+  ['name','phone','address','email','loginPin'].forEach(id => document.getElementById(id).value = '');
   Object.keys(cart).forEach(k => delete cart[k]);
+  applyAdminUI();
   showView('store');
+  requireLogin(); // يرجع لشاشة تسجيل الدخول
 }
 function totals(){
   let sub = 0; const lines = [];
@@ -228,10 +288,18 @@ function updateTotalsUI(){
 
 }
 
+function myOrders(){
+  if(!customer) return [];
+  return orders.filter(o => o.customer && (o.customer.email
+    ? o.customer.email.toLowerCase() === (customer.email || '').toLowerCase()
+    : o.customer.phone === customer.phone));
+}
 function renderOrdersAdmin(){
+  const mine = myOrders();
+  document.getElementById('ordersList').innerHTML = mine.length
+    ? mine.slice().reverse().map(orderRow).join('') : `<p class="muted">${T[lang].noOrders}</p>`;
   const ordersHtml = orders.length ? orders.slice().reverse().map(orderRow).join('')
                                     : `<p class="muted">${T[lang].noOrders}</p>`;
-  document.getElementById('ordersList').innerHTML = ordersHtml;
   if(!isAdmin) return; // العميل العادي آخره طلباته هو بس، مفيش داشبورد
   document.getElementById('adminOrders').innerHTML = ordersHtml;
   const today = new Date().toDateString();
@@ -301,10 +369,16 @@ function setLang(l){
   document.getElementById('phone').placeholder = l === 'ar' ? 'رقم الموبايل' : 'Mobile number';
   document.getElementById('address').placeholder = l === 'ar' ? 'العنوان بالتفصيل' : 'Full address';
   document.getElementById('email').placeholder = l === 'ar' ? 'الإيميل (اختياري)' : 'Email (optional)';
+  document.getElementById('loginName').placeholder = l === 'ar' ? 'الاسم' : 'Name';
+  document.getElementById('loginEmail').placeholder = l === 'ar' ? 'Gmail بتاعك (example@gmail.com)' : 'Your Gmail (example@gmail.com)';
+  document.getElementById('loginPhone').placeholder = l === 'ar' ? 'رقم الموبايل' : 'Mobile number';
+  document.getElementById('loginAddress').placeholder = l === 'ar' ? 'العنوان بالتفصيل' : 'Full address';
+  document.getElementById('loginPin').placeholder = l === 'ar' ? 'كود سري PIN (4 أرقام أو أكتر)' : 'Secret PIN (4+ characters)';
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T[l][e.dataset.i18n]);
   render();
 }
 function order(){
+  if(!customer){ requireLogin(); return toast(lang === 'ar' ? 'سجّل دخولك الأول' : 'Log in first'); }
   const t = totals();
   const name = document.getElementById('name').value.trim(),
         phone = document.getElementById('phone').value.trim(),
@@ -312,8 +386,10 @@ function order(){
         email = document.getElementById('email').value.trim();
   if(!t.lines.length) return toast(lang === 'ar' ? 'السلة فاضية' : 'Cart is empty');
   if(!name || !phone || !address) return toast(lang === 'ar' ? 'اكتب الاسم والموبايل والعنوان' : 'Fill name, phone and address');
-  save('baaamo_customer', {name, phone, address, email});
-  orders.push({at: Date.now(), total: t.total, customer:{name, phone, address},
+  customer = {...customer, name, phone, address, email: email || customer.email};
+  save('baaamo_customer', customer);
+  computeAdmin(); applyAdminUI();
+  orders.push({at: Date.now(), total: t.total, customer:{name, phone, address, email: customer.email},
     items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, line: l.line}))});
   save('baaamo_orders', orders);
   const lines = t.lines.map(l => `- ${l.p.ar}: ${kgLabel(l.it.kg)}${l.it.pieces ? ` (${l.it.pieces} قطعة)` : ''} = ${l.line} ج`).join('\n');
@@ -322,17 +398,15 @@ function order(){
   render();
 }
 
-try{
-  const c = load('baaamo_customer', null);
-  if(c){
-    document.getElementById('name').value = c.name || '';
-    document.getElementById('phone').value = c.phone || '';
-    document.getElementById('address').value = c.address || '';
-    document.getElementById('email').value = c.email || '';
-  }
-}catch(e){}
+computeAdmin();
 applyAdminUI();
 render();
-if(new URLSearchParams(location.search).get('admin') === '1'){
+if(customer && customer.email && customer.pin){
+  enterSite(); // مسجل قبل كده على الجهاز ده، يدخل على طول
+}else{
+  requireLogin(); // أول مرة: شاشة تسجيل الدخول قبل المتجر
+}
+if(new URLSearchParams(location.search).get('admin') === '1' && customer
+   && (customer.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()){
   if(isAdmin) showView('admin'); else promptPin();
 }

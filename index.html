@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور بلدي، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="topbar">
@@ -33,6 +33,22 @@
     </div>
   </div>
 </section>
+
+<div class="login-overlay hidden" id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">بااامو<span class="logo-dot">.</span></div>
+    <p class="slogan login-slogan" data-i18n="loginSlogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
+    <h2 data-i18n="loginTitle">سجّل دخولك بـ Gmail</h2>
+    <p class="muted" data-i18n="loginHint">اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز</p>
+    <input id="loginName" placeholder="الاسم" autocomplete="name">
+    <input id="loginEmail" placeholder="Gmail بتاعك (example@gmail.com)" inputmode="email" autocomplete="email" dir="ltr">
+    <input id="loginPhone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
+    <input id="loginAddress" placeholder="العنوان بالتفصيل" autocomplete="street-address">
+    <input id="loginPin" type="password" placeholder="كود سري PIN (4 أرقام أو أكتر)" autocomplete="new-password"
+      onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="bigbtn" onclick="doLogin()" data-i18n="loginBtn">ادخل واطلب</button>
+  </div>
+</div>
 
 <main>
   <nav class="tabs">
@@ -154,6 +170,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
