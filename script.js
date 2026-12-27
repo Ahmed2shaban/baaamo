@@ -59,8 +59,8 @@ function allProducts(){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ خضار وفاكهة بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — الخضار والفاكهة بالنص كيلو، والطيور من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Veg & fruit by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — veg & fruit by half kilo, poultry from 1 kg, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل ببلاش 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeUnder:'أقل من 300 ج',feeMid:'من 300 ج',freeFrom:'التوصيل ببلاش من',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipHalf:'⚖️ خضار وفاكهة بالنص كيلو',chipFree:'🚚 توصيل ببلاش من 500 ج',footerNote:'خضار وفاكهة فريش وفراخ وطيور بلدي — الخضار والفاكهة بالنص كيلو، والطيور من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',note:'ملحوظة (اختياري)',notePh:'عايز الفرخة سليمة ولا متقطعة؟ الطماطم مستوية ولا نية؟ هات رز معاك... اكتب ملحوظتك هنا',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Free delivery 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeUnder:'Under 300 EGP',feeMid:'From 300 EGP',freeFrom:'Free delivery from',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipHalf:'⚖️ Veg & fruit by half kilo',chipFree:'🚚 Free delivery from 500 EGP',footerNote:'Fresh vegetables, fruits and baladi poultry — veg & fruit by half kilo, poultry from 1 kg, cash on delivery.',footerDelivery:'Delivery 10 EGP, 5 EGP from 300, free from 500.',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',note:'Note (optional)',notePh:'Chicken whole or cut? Tomatoes ripe or firm? Bring rice with you... write your note here',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -76,6 +76,7 @@ function kgLabel(kg){
 function money(n){ return (Math.round(n * 100) / 100).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US') + (lang === 'ar' ? ' ج' : ' EGP'); }
 
 function item(id){ if(!cart[id]) cart[id] = {kg:0, pieces:0}; return cart[id]; }
+function esc(v){ return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function change(id, field, d){
   const it = item(id);
   const prod = allProducts().find(x => x.id === id);
@@ -226,8 +227,8 @@ function totals(){
   return {sub, del, total: sub + del, lines};
 }
 function orderRow(o){
-  const items = o.items.map(i => `${i.name} ${kgLabel(i.kg)}${i.pieces ? ` (${i.pieces} قطعة)` : ''}`).join('، ');
-  return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}<br><span class="muted">${items}</span></span><b>${o.total} ج</b></div>`;
+  const items = o.items.map(i => `${esc(i.name)} ${kgLabel(i.kg)}${i.pieces ? ` (${i.pieces} قطعة)` : ''}`).join('، ');
+  return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}<br><span class="muted">${items}</span>${o.note ? `<br><span class="muted">📝 ${esc(o.note)}</span>` : ''}</span><b>${o.total} ج</b></div>`;
 }
 let toastTimer;
 function toast(msg){
@@ -385,6 +386,7 @@ function setLang(l){
   document.getElementById('loginPhone').placeholder = l === 'ar' ? 'رقم الموبايل' : 'Mobile number';
   document.getElementById('loginAddress').placeholder = l === 'ar' ? 'العنوان بالتفصيل' : 'Full address';
   document.getElementById('loginPin').placeholder = l === 'ar' ? 'كود سري PIN (4 أرقام أو أكتر)' : 'Secret PIN (4+ characters)';
+  document.getElementById('orderNote').placeholder = T[l].notePh;
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T[l][e.dataset.i18n]);
   render();
 }
@@ -400,11 +402,13 @@ function order(){
   customer = {...customer, name, phone, address, email: email || customer.email};
   save('baaamo_customer', customer);
   computeAdmin(); applyAdminUI();
-  orders.push({at: Date.now(), total: t.total, customer:{name, phone, address, email: customer.email},
+  const note = document.getElementById('orderNote').value.trim();
+  orders.push({at: Date.now(), total: t.total, note, customer:{name, phone, address, email: customer.email},
     items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, line: l.line}))});
   save('baaamo_orders', orders);
   const lines = t.lines.map(l => `- ${l.p.ar}: ${kgLabel(l.it.kg)}${l.it.pieces ? ` (${l.it.pieces} قطعة)` : ''} = ${l.line} ج`).join('\n');
-  const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
+  const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج${note ? `\n\n📝 ملحوظة: ${note}` : ''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
+  document.getElementById('orderNote').value = '';
   window.open('https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
   render();
 }
