@@ -149,6 +149,6 @@ footer p{margin:8px 0}
 .login-box .bigbtn{margin-top:14px}
 
 /* ===== خانة الملحوظة ===== */
-.note-label{display:block;font-weight:800;margin:12px 0 2px}
-textarea{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--input);color:var(--text);margin:5px 0;font-size:16px;outline:none;font-family:inherit;resize:vertical}
+.note-label{display:block;font-weight:800;font-size:17px;margin:16px 0 4px}
+textarea{width:100%;min-height:150px;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--input);color:var(--text);margin:6px 0 10px;font-size:17px;line-height:1.7;outline:none;font-family:inherit;resize:vertical}
 textarea:focus{border-color:var(--green)}
