@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="topbar">
@@ -21,20 +21,33 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="hero-badge" id="heroBadge">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط — الدفع عند الاستلام</span>
-    <h1>بااامو</h1>
-    <p class="slogan" id="slogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
-    <p class="sub" id="heroSub">اطلب من مكانك، وإحنا نجهّز ونوصّل جوّه المدينة</p>
-    <div class="hero-chips">
-      <span class="chip" data-i18n="chipFresh">🥬 خضار وفاكهة فريش</span>
-      <span class="chip" data-i18n="chipPoultry">🐔 فراخ وطيور بلدي</span>
-      <span class="chip" data-i18n="chipMeat">🥩 لحوم بلدي</span>
-      <span class="chip" data-i18n="chipFish">🐟 أسماك فريش</span>
-      <span class="chip" data-i18n="chipHalf">⚖️ اطلب بالنص كيلو</span>
-      <span class="chip" data-i18n="chipFree">🚚 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</span>
+    <div class="hero-text">
+      <span class="hero-badge" id="heroBadge">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط — الدفع عند الاستلام</span>
+      <h1>بااامو<span class="logo-dot">.</span></h1>
+      <p class="slogan" id="slogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
+      <p class="sub" id="heroSub">خضار وفاكهة وفراخ ولحوم بلدي وأسماك فريش — اطلب من مكانك وإحنا نجهّز ونوصّل لحد بابك</p>
+      <div class="hero-cta">
+        <button class="cta-main" onclick="goShop('all')" data-i18n="heroCta">اطلب دلوقتي 🛒</button>
+        <span class="cta-note" data-i18n="heroNote">الدفع عند الاستلام 💵</span>
+      </div>
+      <div class="hero-chips">
+        <span class="chip" data-i18n="chipHalf">⚖️ خضار وفاكهة بالنص كيلو</span>
+        <span class="chip" data-i18n="chipFree">🚚 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</span>
+      </div>
+      <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</p>
     </div>
-    <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</p>
-    <p class="area-banner" data-i18n="deliveryArea">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط</p>
+    <div class="hero-collage" aria-label="بااامو">
+      <button class="tile tile-big" onclick="goShop('veg')"><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=900&q=80" alt="خضار وفاكهة فريش"><span data-i18n="chipFresh">🥬 خضار وفاكهة فريش</span></button>
+      <button class="tile" onclick="goShop('meat')"><img src="https://img.myloview.se/fototapeter/raw-brisket-beef-cut-black-angus-beef-black-background-top-view-400-227137134.jpg" alt="لحوم بلدي"><span data-i18n="chipMeat">🥩 لحوم بلدي</span></button>
+      <button class="tile" onclick="goShop('poultry')"><img src="https://albarakahmeats.com/wp-content/uploads/2022/06/chicken-breast-fillet.jpg" alt="فراخ وطيور"><span data-i18n="chipPoultry">🐔 فراخ وطيور بلدي</span></button>
+      <button class="tile tile-wide" onclick="goShop('fish')"><img src="https://platicasdecafe.com.mx/wp-content/uploads/2022/09/tilapia-pexels-kindel-media-.jpg" alt="أسماك فريش"><span data-i18n="chipFish">🐟 أسماك فريش</span></button>
+    </div>
+  </div>
+  <div class="features">
+    <div class="feature"><b data-i18n="feat1t">🥬 فريش كل يوم</b><span data-i18n="feat1">بنختار لك من السوق زي ما تختار بنفسك</span></div>
+    <div class="feature"><b data-i18n="feat2t">🚚 توصيل لحد الباب</b><span data-i18n="deliveryArea">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط</span></div>
+    <div class="feature"><b data-i18n="feat3t">💵 الدفع عند الاستلام</b><span data-i18n="feat3">ادفع كاش وانت بتستلم طلبك</span></div>
+    <div class="feature"><b data-i18n="feat4t">📝 اكتب ملحوظتك</b><span data-i18n="feat4">الفرخة سليمة ولا متقطعة؟ قولنا وإحنا ننفذ</span></div>
   </div>
 </section>
 
@@ -184,6 +197,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 </body>
 </html>
