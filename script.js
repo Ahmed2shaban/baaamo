@@ -58,6 +58,7 @@ const PRODUCTS = [
  {id:'orak', cat:'poultry', pieces:false, ar:'أوراك', en:'Chicken Leg Quarters', price:127, img:'https://www.halalfreshmeatz.com/images/chicken_leg_quarters.png'},
  {id:'banieh', cat:'poultry', pieces:false, ar:'بانيه', en:'Chicken Breast Fillet', price:242, img:'https://albarakahmeats.com/wp-content/uploads/2022/06/chicken-breast-fillet.jpg'},
  {id:'kabd', cat:'poultry', pieces:false, ar:'كبد وقوانص', en:'Chicken Liver & Gizzards', price:112, img:'https://pantry-uploads-314694590912.s3.us-east-1.amazonaws.com/images/produce/chicken-livers-and-gizzards-mxgabbgd-full.jpg'},
+ {id:'wings', cat:'poultry', pieces:false, ar:'أجنحة فراخ', en:'Chicken Wings', price:77, img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Raw_chicken_wings.jpg/960px-Raw_chicken_wings.jpg'},
  {id:'rabbit', cat:'poultry', ar:'أرانب', en:'Rabbit', price:152, img:'https://nsrabbitmeat.com/cdn/shop/files/natural_state_rabbit_product_whole_rabbit_mature.jpg?v=1746567012&width=1280'},
  {id:'quail', cat:'poultry', ar:'سمان', en:'Quail', price:82, img:'https://www.duropac.com/wp-content/uploads/2026/12/Preparing-for-2027_poultry.jpg'},
  {id:'beef', cat:'meat', pieces:false, ar:'لحمة بقري', en:'Beef', price:449, img:'https://www.adamafro.co.uk/cdn/shop/files/beefslices.jpg?v=1787343549&width=600'},
