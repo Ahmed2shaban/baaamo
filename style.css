@@ -221,3 +221,26 @@ body[data-view="cart"] .hero-collage{grid-template-columns:repeat(4,1fr)}
 body[data-view="cart"] .tile,body[data-view="cart"] .tile-big,body[data-view="cart"] .tile-wide{grid-row:auto;grid-column:auto;height:110px}
 body[data-view="orders"] .hero,body[data-view="admin"] .hero{display:none}
 @media (max-width:640px){body[data-view="cart"] .hero-collage{grid-template-columns:1fr 1fr}body[data-view="cart"] .tile{height:90px}}
+
+/* ===== Design refresh: area options + polish ===== */
+.area-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.area-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 6px;border-radius:18px;border:2px solid var(--line);background:var(--input);color:var(--text);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.area-btn:hover{transform:translateY(-2px);border-color:var(--green)}
+.area-btn .area-price{font-size:14px;color:var(--green2)}
+.area-btn.on{background:linear-gradient(135deg,#16a34a,#14532d);border-color:#16a34a;color:#fff;box-shadow:0 10px 24px rgba(22,163,74,.4)}
+.area-btn.on .area-price{color:#fde68a}
+.hero{background:radial-gradient(700px 340px at 12% 0%,rgba(245,197,66,.18),transparent 60%),linear-gradient(160deg,#0c3a1e 0%,#06120a 72%)}
+.hero-badge{background:linear-gradient(135deg,#f5c542,#ffb703);color:#0a2e18;box-shadow:0 6px 18px rgba(245,197,66,.35)}
+.tile{border:1px solid rgba(255,255,255,.16)}
+.feature{border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.tab.on{background:linear-gradient(135deg,#22c55e,#15803d)}
+.cat.on{background:linear-gradient(135deg,#22c55e,#14532d);border-color:transparent}
+.panel{border-top:3px solid rgba(46,204,113,.55);border-radius:24px}
+.card{box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.bigbtn{transition:transform .15s ease,box-shadow .15s ease}
+.bigbtn:hover{box-shadow:0 12px 28px rgba(22,163,74,.45)}
+.login-box{border-top:4px solid #f5c542;border-radius:26px}
+.free-banner{background:linear-gradient(135deg,#16a34a,#14532d);box-shadow:0 10px 24px rgba(22,163,74,.35)}
+@media (max-width:480px){.area-btn{font-size:14px;padding:13px 4px}.area-btn .area-price{font-size:12px}}
+
+.dist-opts{grid-template-columns:repeat(2,1fr)}

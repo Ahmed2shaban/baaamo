@@ -84,7 +84,7 @@ const PRODUCTS = [
  {id:'squid', cat:'fish', pieces:false, ar:'سبيط', en:'Squid', price:383, img:'https://www.oceanfresh.com.my/wp-content/uploads/2024/07/Squid2.jpg'},
  {id:'nileperch', cat:'fish', pieces:false, ar:'قشر بياض', en:'Nile Perch (Qeshr Bayad)', price:337, img:'https://masrseafood.com/fish/qeshr-bayad-v5.jpg'},
 ];
-const SHOP_WHATSAPP = '201149954524'; // رقم واتساب المحل اللي بتوصله الطلبات
+const SHOP_WHATSAPP = '201551985995'; // رقم واتساب المحل اللي بتوصله الطلبات
 // ===== الرقم السري (PIN) بتاع دخول «إدارة المحل» =====
 // غيّره من هنا: حط الرقم اللي انت عايزه مكان 1234 بين علامتين التنصيص،
 // وبعدين ارفع ملف script.js على GitHub تاني. الدخول: دوس على لوجو «بااامو»
@@ -104,15 +104,34 @@ let priceOverrides = load('baaamo_prices', {});
 let customProducts = load('baaamo_custom_products', []);
 let hiddenProducts = load('baaamo_hidden_products', []); // منتجات مشيولة من المتجر (على الجهاز ده بس)
 let fees = load('baaamo_fees', {});
-// توصيل حلوان 15 ج، و15 مايو وأطلس 25 ج، ومن 800 بنص التمن
-fees = {feeHelwan: fees.feeHelwan != null ? fees.feeHelwan : 15,
-        feeMayAtlas: fees.feeMayAtlas != null ? fees.feeMayAtlas : 25,
+// التوصيل بالمسافة (5 جنيه للكيلو): حلوان 4 كيلو بـ20 و5 كيلو بـ25،
+// و15 مايو وأطلس 6 كيلو بـ30 و7 كيلو بـ35، ومن 800 بنص التمن
+fees = {feeHelwan4: fees.feeHelwan4 != null ? fees.feeHelwan4 : 20,
+        feeHelwan5: fees.feeHelwan5 != null ? fees.feeHelwan5 : 25,
+        feeMayAtlas6: fees.feeMayAtlas6 != null ? fees.feeMayAtlas6 : 30,
+        feeMayAtlas7: fees.feeMayAtlas7 != null ? fees.feeMayAtlas7 : 35,
         halfFrom: (fees.halfFrom != null && fees.halfFrom !== 700) ? fees.halfFrom : 800}; // نص التمن من 800
 let area = load('baaamo_area', 'helwan'); // helwan | may | atlas
 if(!['helwan','may','atlas'].includes(area)) area = 'helwan';
 const AREA_NAMES = {helwan:{ar:'حلوان',en:'Helwan'}, may:{ar:'15 مايو',en:'15 May'}, atlas:{ar:'أطلس',en:'Atlas'}};
-function areaFee(){ return area === 'helwan' ? fees.feeHelwan : fees.feeMayAtlas; }
-function setArea(a){ area = a; save('baaamo_area', area); updateTotalsUI(); }
+const DISTANCES = {helwan:[4,5], may:[6,7], atlas:[6,7]}; // مسافات كل منطقة بالكيلو
+let distance = load('baaamo_distance', DISTANCES[area][0]);
+if(!DISTANCES[area].includes(distance)) distance = DISTANCES[area][0];
+function distFee(a, d){
+  if(a === 'helwan') return d === 5 ? fees.feeHelwan5 : fees.feeHelwan4;
+  return d === 7 ? fees.feeMayAtlas7 : fees.feeMayAtlas6;
+}
+function areaFee(){ return distFee(area, distance); } // رسوم المسافة المختارة
+function areaRange(a){ const f = DISTANCES[a].map(d => distFee(a, d)); return [Math.min(...f), Math.max(...f)]; }
+function setArea(a){
+  area = a; save('baaamo_area', area);
+  if(!DISTANCES[area].includes(distance)){ // أقرب مسافة صالحة للمنطقة الجديدة
+    distance = DISTANCES[area].reduce((best, d) => Math.abs(d - distance) < Math.abs(best - distance) ? d : best, DISTANCES[area][0]);
+    save('baaamo_distance', distance);
+  }
+  updateTotalsUI();
+}
+function setDistance(d){ distance = d; save('baaamo_distance', distance); updateTotalsUI(); }
 let orders = load('baaamo_orders', []);
 let customer = load('baaamo_customer', null);
 let isAdmin = false; // بيتحسب من إيميل اللي سجل دخول: إيميل صاحب المحل بس
@@ -130,8 +149,8 @@ function allProducts(includeHidden){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',meat:'لحوم',fish:'أسماك',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل بنص التمن 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeHelwanLabel:'توصيل حلوان (جنيه)',feeMayAtlasLabel:'توصيل 15 مايو وأطلس (جنيه)',areaLabel:'منطقتك',halfFrom:'التوصيل بنص التمن من (جنيه)',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipMeat:'🥩 لحوم بلدي',chipFish:'🐟 أسماك فريش',chipHalf:'⚖️ الخضار والفاكهة من نص كيلو بس!',qtyHint:'⚖️ الخضار والفاكهة من نص كيلو — والفراخ واللحوم والأسماك من كيلو كامل',minHalf:'من نص كيلو ⚖️',minKg:'من كيلو',perPiece:'ج / واحدة',byPiece:'بالواحدة',onePiece:'واحدة',chipFree:'🚚 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',footerNote:'خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — الخضار والفاكهة بالنص كيلو، والباقي من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل داخل حلوان و15 مايو وأطلس فقط: حلوان 15 ج، و15 مايو وأطلس 25 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',note:'ملحوظة (اختياري)',notePh:'عايز الفرخة سليمة ولا متقطعة؟ الطماطم ناشفة ولا طرية؟ عايز حاجة أجيبها لك معايا وأنا جاي؟ اكتب ملحوظتك هنا',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.',removeProduct:'شيل المنتج',restoreProduct:'رجّع المنتج',hiddenProducts:'منتجات مشيولة من المتجر',noHidden:'مفيش منتجات مشيولة',hiddenHint:'المنتج المشيول بيختفي من المتجر، وتقدر ترجّعه من هنا أي وقت.',deliveryArea:'📍 التوصيل داخل حلوان و15 مايو وأطلس فقط',freeBanner:'🎉 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',heroCta:'اطلب دلوقتي 🛒',heroNote:'الدفع عند الاستلام 💵',feat1t:'🥬 فريش كل يوم',feat1:'بنختار لك من السوق زي ما تختار بنفسك',feat2t:'🚚 توصيل لحد الباب',feat3t:'💵 الدفع عند الاستلام',feat3:'ادفع كاش وانت بتستلم طلبك',feat4t:'📝 اكتب ملحوظتك',feat4:'الفرخة سليمة ولا متقطعة؟ قولنا وإحنا ننفذ'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',meat:'Meat',fish:'Fish',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Delivery at half price 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeHelwanLabel:'Helwan delivery (EGP)',feeMayAtlasLabel:'15 May & Atlas delivery (EGP)',areaLabel:'Your area',halfFrom:'Half-price delivery from (EGP)',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipMeat:'🥩 Baladi meat',chipFish:'🐟 Fresh fish',chipHalf:'⚖️ Veg & fruit from just half a kilo!',qtyHint:'⚖️ Veg & fruit from half a kilo — poultry, meat & fish from 1 kg',minHalf:'From ½ kg ⚖️',minKg:'From 1 kg',perPiece:'EGP / piece',byPiece:'By piece',onePiece:'piece',chipFree:'🚚 Order 800 EGP or more and delivery is half price!',footerNote:'Fresh vegetables, fruits, baladi poultry and meat, and fish — veg & fruit by half kilo, the rest from 1 kg, cash on delivery.',footerDelivery:'Delivery in Helwan, 15 May & Atlas only: Helwan 15 EGP, 15 May & Atlas 25 EGP — orders of 800 EGP or more get delivery at half price 🎉',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',note:'Note (optional)',notePh:'Chicken whole or cut? Tomatoes firm or soft? Want anything brought along on the way? Write your note here',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.',removeProduct:'Remove',restoreProduct:'Restore',hiddenProducts:'Removed products',noHidden:'No removed products',hiddenHint:'A removed product disappears from the store, and you can restore it here anytime.',deliveryArea:'📍 Delivery in Helwan, 15 May & Atlas only',freeBanner:'🎉 Order 800 EGP or more and delivery is half price!',heroCta:'Order now 🛒',heroNote:'Cash on delivery 💵',feat1t:'🥬 Fresh every day',feat1:'Picked from the market like you would yourself',feat2t:'🚚 Delivered to your door',feat3t:'💵 Cash on delivery',feat3:'Pay cash when your order arrives',feat4t:'📝 Add your note',feat4:'Chicken whole or cut? Tell us and we will do it'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',meat:'لحوم',fish:'أسماك',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل بنص التمن 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeHelwan4Label:'توصيل حلوان — 4 كيلو (جنيه)',feeHelwan5Label:'توصيل حلوان — 5 كيلو (جنيه)',feeMayAtlas6Label:'توصيل 15 مايو وأطلس — 6 كيلو (جنيه)',feeMayAtlas7Label:'توصيل 15 مايو وأطلس — 7 كيلو (جنيه)',areaLabel:'منطقتك',distanceLabel:'المسافة من المحل',halfFrom:'التوصيل بنص التمن من (جنيه)',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipMeat:'🥩 لحوم بلدي',chipFish:'🐟 أسماك فريش',chipHalf:'⚖️ الخضار والفاكهة من نص كيلو بس!',qtyHint:'⚖️ الخضار والفاكهة من نص كيلو — والفراخ واللحوم والأسماك من كيلو كامل',minHalf:'من نص كيلو ⚖️',minKg:'من كيلو',perPiece:'ج / واحدة',byPiece:'بالواحدة',onePiece:'واحدة',chipFree:'🚚 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',footerNote:'خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — الخضار والفاكهة بالنص كيلو، والباقي من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل داخل حلوان و15 مايو وأطلس فقط، وبيتحسب بالمسافة: حلوان 4 كيلو بـ20 ج و5 كيلو بـ25 ج، و15 مايو وأطلس 6 كيلو بـ30 ج و7 كيلو بـ35 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',note:'ملحوظة (اختياري)',notePh:'عايز الفرخة سليمة ولا متقطعة؟ الطماطم ناشفة ولا طرية؟ عايز حاجة أجيبها لك معايا وأنا جاي؟ اكتب ملحوظتك هنا',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.',removeProduct:'شيل المنتج',restoreProduct:'رجّع المنتج',hiddenProducts:'منتجات مشيولة من المتجر',noHidden:'مفيش منتجات مشيولة',hiddenHint:'المنتج المشيول بيختفي من المتجر، وتقدر ترجّعه من هنا أي وقت.',deliveryArea:'📍 التوصيل داخل حلوان و15 مايو وأطلس فقط',freeBanner:'🎉 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',heroCta:'اطلب دلوقتي 🛒',heroNote:'الدفع عند الاستلام 💵',feat1t:'🥬 فريش كل يوم',feat1:'بنختار لك من السوق زي ما تختار بنفسك',feat2t:'🚚 توصيل لحد الباب',feat3t:'💵 الدفع عند الاستلام',feat3:'ادفع كاش وانت بتستلم طلبك',feat4t:'📝 اكتب ملحوظتك',feat4:'الفرخة سليمة ولا متقطعة؟ قولنا وإحنا ننفذ'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',meat:'Meat',fish:'Fish',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Delivery at half price 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeHelwan4Label:'Helwan delivery — 4 km (EGP)',feeHelwan5Label:'Helwan delivery — 5 km (EGP)',feeMayAtlas6Label:'15 May & Atlas delivery — 6 km (EGP)',feeMayAtlas7Label:'15 May & Atlas delivery — 7 km (EGP)',areaLabel:'Your area',distanceLabel:'Distance from the shop',halfFrom:'Half-price delivery from (EGP)',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipMeat:'🥩 Baladi meat',chipFish:'🐟 Fresh fish',chipHalf:'⚖️ Veg & fruit from just half a kilo!',qtyHint:'⚖️ Veg & fruit from half a kilo — poultry, meat & fish from 1 kg',minHalf:'From ½ kg ⚖️',minKg:'From 1 kg',perPiece:'EGP / piece',byPiece:'By piece',onePiece:'piece',chipFree:'🚚 Order 800 EGP or more and delivery is half price!',footerNote:'Fresh vegetables, fruits, baladi poultry and meat, and fish — veg & fruit by half kilo, the rest from 1 kg, cash on delivery.',footerDelivery:'Delivery in Helwan, 15 May & Atlas only, priced by distance: Helwan 4 km 20 EGP / 5 km 25 EGP, 15 May & Atlas 6 km 30 EGP / 7 km 35 EGP — orders of 800 EGP or more get delivery at half price 🎉',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',note:'Note (optional)',notePh:'Chicken whole or cut? Tomatoes firm or soft? Want anything brought along on the way? Write your note here',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.',removeProduct:'Remove',restoreProduct:'Restore',hiddenProducts:'Removed products',noHidden:'No removed products',hiddenHint:'A removed product disappears from the store, and you can restore it here anytime.',deliveryArea:'📍 Delivery in Helwan, 15 May & Atlas only',freeBanner:'🎉 Order 800 EGP or more and delivery is half price!',heroCta:'Order now 🛒',heroNote:'Cash on delivery 💵',feat1t:'🥬 Fresh every day',feat1:'Picked from the market like you would yourself',feat2t:'🚚 Delivered to your door',feat3t:'💵 Cash on delivery',feat3:'Pay cash when your order arrives',feat4t:'📝 Add your note',feat4:'Chicken whole or cut? Tell us and we will do it'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -315,7 +334,7 @@ function totals(){
 }
 function orderRow(o){
   const items = o.items.map(i => `${esc(i.name)} ${esc(i.qty || kgLabel(i.kg))}`).join('، ');
-  return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}${o.area ? `<br><span class="muted">📍 المنطقة: ${esc(AREA_NAMES[o.area] ? AREA_NAMES[o.area].ar : o.area)}</span>` : ''}<br><span class="muted">${items}</span>${o.note ? `<br><span class="muted">📝 ${esc(o.note)}</span>` : ''}</span><b>${o.total} ج</b></div>`;
+  return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}${o.area ? `<br><span class="muted">📍 المنطقة: ${esc(AREA_NAMES[o.area] ? AREA_NAMES[o.area].ar : o.area)}${o.distance ? ` — المسافة: ${o.distance} كيلو` : ''}${o.delivery != null ? ` — التوصيل: ${o.delivery} ج` : ''}</span>` : ''}<br><span class="muted">${items}</span>${o.note ? `<br><span class="muted">📝 ${esc(o.note)}</span>` : ''}</span><b>${o.total} ج</b></div>`;
 }
 let toastTimer;
 function toast(msg){
@@ -375,15 +394,17 @@ function updateTotalsUI(){
   document.getElementById('sub').textContent = money(t.sub);
   document.getElementById('del').textContent = money(t.del);
   document.getElementById('tot').textContent = money(t.total);
-  const sel = document.getElementById('areaSelect');
-  if(sel){
-    if(sel.value !== area) sel.value = area;
-    [...sel.options].forEach(o => { const f = o.value === 'helwan' ? fees.feeHelwan : fees.feeMayAtlas;
-      o.textContent = lang === 'ar' ? `${AREA_NAMES[o.value].ar} — التوصيل ${f} ج` : `${AREA_NAMES[o.value].en} — delivery ${f} EGP`; });
-  }
+  document.querySelectorAll('.area-btn').forEach(b => {
+    const a = b.dataset.area;
+    const r = areaRange(a);
+    b.classList.toggle('on', a === area);
+    b.innerHTML = `<span class="area-name">📍 ${AREA_NAMES[a][lang]}</span><b class="area-price">${lang === 'ar' ? 'التوصيل' : 'Delivery'} ${r[0]}–${r[1]} ${lang === 'ar' ? 'جنيه' : 'EGP'}</b>`;
+  });
+  document.getElementById('distOpts').innerHTML = DISTANCES[area].map(d =>
+    `<button type="button" class="area-btn dist-btn${d === distance ? ' on' : ''}" onclick="setDistance(${d})"><span class="area-name">🚚 ${d} ${lang === 'ar' ? 'كيلو' : 'km'}</span><b class="area-price">${distFee(area, d)} ${lang === 'ar' ? 'جنيه' : 'EGP'}</b></button>`).join('');
   document.getElementById('delNote').textContent = lang === 'ar'
-    ? `📍 منطقتك: ${AREA_NAMES[area].ar} — التوصيل ${areaFee()} ج${t.sub >= fees.halfFrom && t.sub > 0 ? `، وبقى بنص التمن (${areaFee() / 2} ج) عشان طلبك ${fees.halfFrom} جنيه أو أكتر 🎉` : `، واطلب بـ${fees.halfFrom} جنيه أو أكتر والتوصيل بنص التمن (${areaFee() / 2} ج) 🎉`} (حلوان ${fees.feeHelwan} ج، 15 مايو وأطلس ${fees.feeMayAtlas} ج)`
-    : `📍 Your area: ${AREA_NAMES[area].en} — delivery ${areaFee()} EGP${t.sub >= fees.halfFrom && t.sub > 0 ? `, now half price (${areaFee() / 2} EGP) since your order is ${fees.halfFrom} EGP or more 🎉` : `, and orders of ${fees.halfFrom} EGP or more get delivery at half price (${areaFee() / 2} EGP) 🎉`} (Helwan ${fees.feeHelwan} EGP, 15 May & Atlas ${fees.feeMayAtlas} EGP)`;
+    ? `📍 منطقتك: ${AREA_NAMES[area].ar} — المسافة ${distance} كيلو — التوصيل ${areaFee()} ج${t.sub >= fees.halfFrom && t.sub > 0 ? `، وبقى بنص التمن (${areaFee() / 2} ج) عشان طلبك ${fees.halfFrom} جنيه أو أكتر 🎉` : `، واطلب بـ${fees.halfFrom} جنيه أو أكتر والتوصيل بنص التمن (${areaFee() / 2} ج) 🎉`}`
+    : `📍 Your area: ${AREA_NAMES[area].en} — distance ${distance} km — delivery ${areaFee()} EGP${t.sub >= fees.halfFrom && t.sub > 0 ? `, now half price (${areaFee() / 2} EGP) since your order is ${fees.halfFrom} EGP or more 🎉` : `, and orders of ${fees.halfFrom} EGP or more get delivery at half price (${areaFee() / 2} EGP) 🎉`}`;
 
   // الشريط الثابت تحت + عداد السلة
   const bar = document.getElementById('stickyBar');
@@ -427,8 +448,10 @@ function renderOrdersAdmin(){
      <span class="muted">${p.price} ج/كيلو</span>
      <button type="button" class="restore-btn" onclick="restoreProduct('${p.id}')">${T[lang].restoreProduct}</button></div>`).join('')
     : `<p class="muted">${T[lang].noHidden}</p>`;
-  document.getElementById('feeHelwan').value = fees.feeHelwan;
-  document.getElementById('feeMayAtlas').value = fees.feeMayAtlas;
+  document.getElementById('feeHelwan4').value = fees.feeHelwan4;
+  document.getElementById('feeHelwan5').value = fees.feeHelwan5;
+  document.getElementById('feeMayAtlas6').value = fees.feeMayAtlas6;
+  document.getElementById('feeMayAtlas7').value = fees.feeMayAtlas7;
   document.getElementById('halfFrom').value = fees.halfFrom;
 }
 
@@ -482,8 +505,10 @@ function addProduct(){
 }
 function saveFees(){
   if(!isAdmin) return;
-  fees = {feeHelwan: parseFloat(document.getElementById('feeHelwan').value) || 0,
-          feeMayAtlas: parseFloat(document.getElementById('feeMayAtlas').value) || 0,
+  fees = {feeHelwan4: parseFloat(document.getElementById('feeHelwan4').value) || 0,
+          feeHelwan5: parseFloat(document.getElementById('feeHelwan5').value) || 0,
+          feeMayAtlas6: parseFloat(document.getElementById('feeMayAtlas6').value) || 0,
+          feeMayAtlas7: parseFloat(document.getElementById('feeMayAtlas7').value) || 0,
           halfFrom: parseFloat(document.getElementById('halfFrom').value) || 800};
   save('baaamo_fees', fees);
   render();
@@ -530,11 +555,11 @@ function order(){
   save('baaamo_customer', customer);
   computeAdmin(); applyAdminUI();
   const note = document.getElementById('orderNote').value.trim();
-  orders.push({at: Date.now(), total: t.total, note, area, delivery: t.del, customer:{name, phone, address, email: customer.email},
+  orders.push({at: Date.now(), total: t.total, note, area, distance, delivery: t.del, customer:{name, phone, address, email: customer.email},
     items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, qty: qtyText(l.p,l.it), line: l.line}))});
   save('baaamo_orders', orders);
   const lines = t.lines.map(l => `- ${l.p.ar}: ${qtyText(l.p,l.it)} = ${l.line} ج`).join('\n');
-  const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالمنطقة: ${AREA_NAMES[area].ar}\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج${note ? `\n\n📝 ملحوظة: ${note}` : ''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
+  const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالمنطقة: ${AREA_NAMES[area].ar}\nالمسافة: ${distance} كيلو\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج${note ? `\n\n📝 ملحوظة: ${note}` : ''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
   document.getElementById('orderNote').value = '';
   window.open('https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
   render();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="topbar">
@@ -98,12 +98,14 @@
     <div class="panel">
       <h2 data-i18n="cart">السلة</h2>
       <div id="cart"></div>
-      <label class="note-label" for="areaSelect" data-i18n="areaLabel">منطقتك</label>
-      <select id="areaSelect" onchange="setArea(this.value)">
-        <option value="helwan">حلوان — التوصيل 15 ج</option>
-        <option value="may">15 مايو — التوصيل 25 ج</option>
-        <option value="atlas">أطلس — التوصيل 25 ج</option>
-      </select>
+      <label class="note-label" data-i18n="areaLabel">منطقتك</label>
+      <div class="area-opts" role="group" aria-label="Area">
+        <button type="button" class="area-btn" data-area="helwan" onclick="setArea('helwan')"></button>
+        <button type="button" class="area-btn" data-area="may" onclick="setArea('may')"></button>
+        <button type="button" class="area-btn" data-area="atlas" onclick="setArea('atlas')"></button>
+      </div>
+      <label class="note-label" data-i18n="distanceLabel">المسافة من المحل</label>
+      <div class="area-opts dist-opts" id="distOpts" role="group" aria-label="Distance"></div>
       <div class="row"><span data-i18n="subtotal">المجموع</span><b id="sub">0 ج</b></div>
       <div class="row"><span data-i18n="delivery">التوصيل</span><b id="del">0 ج</b></div>
       <div class="row total"><span data-i18n="total">الإجمالي (الدفع عند الاستلام)</span><b id="tot">0 ج</b></div>
@@ -166,10 +168,14 @@
     </div>
     <div class="panel">
       <h3 data-i18n="deliveryFees">رسوم التوصيل</h3>
-      <label class="muted" data-i18n="feeHelwanLabel">توصيل حلوان (جنيه)</label>
-      <input id="feeHelwan" type="number">
-      <label class="muted" data-i18n="feeMayAtlasLabel">توصيل 15 مايو وأطلس (جنيه)</label>
-      <input id="feeMayAtlas" type="number">
+      <label class="muted" data-i18n="feeHelwan4Label">توصيل حلوان — 4 كيلو (جنيه)</label>
+      <input id="feeHelwan4" type="number">
+      <label class="muted" data-i18n="feeHelwan5Label">توصيل حلوان — 5 كيلو (جنيه)</label>
+      <input id="feeHelwan5" type="number">
+      <label class="muted" data-i18n="feeMayAtlas6Label">توصيل 15 مايو وأطلس — 6 كيلو (جنيه)</label>
+      <input id="feeMayAtlas6" type="number">
+      <label class="muted" data-i18n="feeMayAtlas7Label">توصيل 15 مايو وأطلس — 7 كيلو (جنيه)</label>
+      <input id="feeMayAtlas7" type="number">
       <label class="muted" data-i18n="halfFrom">التوصيل بنص التمن من (جنيه)</label>
       <input id="halfFrom" type="number">
       <button class="bigbtn" onclick="saveFees()" data-i18n="save">حفظ</button>
@@ -181,7 +187,7 @@
   <div class="footer-logo">بااامو<span class="logo-dot">.</span></div>
   <p id="footerSlogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
   <p class="muted" data-i18n="footerNote">خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.</p>
-  <p class="muted" data-i18n="footerDelivery">التوصيل داخل حلوان و15 مايو وأطلس فقط: حلوان 15 ج، و15 مايو وأطلس 25 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉</p>
+  <p class="muted" data-i18n="footerDelivery">التوصيل داخل حلوان و15 مايو وأطلس فقط، وبيتحسب بالمسافة: حلوان 4 كيلو بـ20 ج و5 كيلو بـ25 ج، و15 مايو وأطلس 6 كيلو بـ30 ج و7 كيلو بـ35 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉</p>
 </footer>
 
 <div class="sticky-bar" id="stickyBar">
@@ -206,6 +212,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=23"></script>
+<script src="script.js?v=25"></script>
 </body>
 </html>
