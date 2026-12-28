@@ -394,7 +394,7 @@ function updateTotalsUI(){
   document.getElementById('sub').textContent = money(t.sub);
   document.getElementById('del').textContent = money(t.del);
   document.getElementById('tot').textContent = money(t.total);
-  document.querySelectorAll('.area-btn').forEach(b => {
+  document.querySelectorAll('.area-btn[data-area]').forEach(b => {
     const a = b.dataset.area;
     const r = areaRange(a);
     b.classList.toggle('on', a === area);
