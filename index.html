@@ -31,9 +31,9 @@
       <span class="chip" data-i18n="chipMeat">🥩 لحوم بلدي</span>
       <span class="chip" data-i18n="chipFish">🐟 أسماك فريش</span>
       <span class="chip" data-i18n="chipHalf">⚖️ اطلب بالنص كيلو</span>
-      <span class="chip" data-i18n="chipFree">🚚 اطلب بـ700 ج أو أكتر والتوصيل ببلاش!</span>
+      <span class="chip" data-i18n="chipFree">🚚 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</span>
     </div>
-    <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ700 جنيه أو أكتر والتوصيل ببلاش!</p>
+    <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن!</p>
     <p class="area-banner" data-i18n="deliveryArea">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط</p>
   </div>
 </section>
@@ -146,12 +146,10 @@
     </div>
     <div class="panel">
       <h3 data-i18n="deliveryFees">رسوم التوصيل</h3>
-      <label class="muted" data-i18n="feeUnder">أقل من 400 ج</label>
+      <label class="muted" data-i18n="feeLabel">رسوم التوصيل (جنيه)</label>
       <input id="fee1" type="number">
-      <label class="muted" data-i18n="feeMid">من 400 لـ699 ج</label>
-      <input id="fee2" type="number">
-      <label class="muted" data-i18n="freeFrom">التوصيل ببلاش من</label>
-      <input id="freeFrom" type="number">
+      <label class="muted" data-i18n="halfFrom">التوصيل بنص التمن من (جنيه)</label>
+      <input id="halfFrom" type="number">
       <button class="bigbtn" onclick="saveFees()" data-i18n="save">حفظ</button>
     </div>
   </section>
@@ -161,7 +159,7 @@
   <div class="footer-logo">بااامو<span class="logo-dot">.</span></div>
   <p id="footerSlogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
   <p class="muted" data-i18n="footerNote">خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.</p>
-  <p class="muted" data-i18n="footerDelivery">التوصيل داخل حلوان و15 مايو وأطلس فقط: أقل من 400 ج التوصيل 10 ج، من 400 لـ699 ج التوصيل 5 ج، ولو طلبك 700 ج أو أكتر التوصيل ببلاش 🎉</p>
+  <p class="muted" data-i18n="footerDelivery">التوصيل داخل حلوان و15 مايو وأطلس فقط: التوصيل 10 ج، واطلب بـ700 جنيه أو أكتر والتوصيل بنص التمن (5 ج) 🎉</p>
 </footer>
 
 <div class="sticky-bar" id="stickyBar">
@@ -186,6 +184,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>
