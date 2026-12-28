@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="topbar">
@@ -21,7 +21,7 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="hero-badge" id="heroBadge">🛒 توصيل جوّه المدينة — الدفع عند الاستلام</span>
+    <span class="hero-badge" id="heroBadge">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط — الدفع عند الاستلام</span>
     <h1>بااامو</h1>
     <p class="slogan" id="slogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
     <p class="sub" id="heroSub">اطلب من مكانك، وإحنا نجهّز ونوصّل جوّه المدينة</p>
@@ -31,8 +31,10 @@
       <span class="chip" data-i18n="chipMeat">🥩 لحوم بلدي</span>
       <span class="chip" data-i18n="chipFish">🐟 أسماك فريش</span>
       <span class="chip" data-i18n="chipHalf">⚖️ اطلب بالنص كيلو</span>
-      <span class="chip" data-i18n="chipFree">🚚 توصيل ببلاش من 500 ج</span>
+      <span class="chip" data-i18n="chipFree">🚚 اطلب بـ700 ج أو أكتر والتوصيل ببلاش!</span>
     </div>
+    <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ700 جنيه أو أكتر والتوصيل ببلاش!</p>
+    <p class="area-banner" data-i18n="deliveryArea">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط</p>
   </div>
 </section>
 
@@ -86,6 +88,7 @@
       <div class="row"><span data-i18n="delivery">التوصيل</span><b id="del">0 ج</b></div>
       <div class="row total"><span data-i18n="total">الإجمالي (الدفع عند الاستلام)</span><b id="tot">0 ج</b></div>
       <p class="muted" id="delNote"></p>
+      <p class="area-banner" data-i18n="deliveryArea">📍 التوصيل داخل حلوان و15 مايو وأطلس فقط</p>
     </div>
     <div class="panel">
       <h2 data-i18n="yourData">بياناتك</h2>
@@ -143,9 +146,9 @@
     </div>
     <div class="panel">
       <h3 data-i18n="deliveryFees">رسوم التوصيل</h3>
-      <label class="muted" data-i18n="feeUnder">أقل من 300 ج</label>
+      <label class="muted" data-i18n="feeUnder">أقل من 400 ج</label>
       <input id="fee1" type="number">
-      <label class="muted" data-i18n="feeMid">من 300 ج</label>
+      <label class="muted" data-i18n="feeMid">من 400 لـ699 ج</label>
       <input id="fee2" type="number">
       <label class="muted" data-i18n="freeFrom">التوصيل ببلاش من</label>
       <input id="freeFrom" type="number">
@@ -158,7 +161,7 @@
   <div class="footer-logo">بااامو<span class="logo-dot">.</span></div>
   <p id="footerSlogan">مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</p>
   <p class="muted" data-i18n="footerNote">خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — اطلب بالكيلو أو النص كيلو، والدفع عند الاستلام.</p>
-  <p class="muted" data-i18n="footerDelivery">التوصيل 10 ج، ومن 300 ج يبقى 5 ج، ومن 500 ج ببلاش.</p>
+  <p class="muted" data-i18n="footerDelivery">التوصيل داخل حلوان و15 مايو وأطلس فقط: أقل من 400 ج التوصيل 10 ج، من 400 لـ699 ج التوصيل 5 ج، ولو طلبك 700 ج أو أكتر التوصيل ببلاش 🎉</p>
 </footer>
 
 <div class="sticky-bar" id="stickyBar">
@@ -183,6 +186,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
