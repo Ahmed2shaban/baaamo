@@ -212,3 +212,12 @@ body{background:radial-gradient(900px 500px at 85% -100px,rgba(46,204,113,.16),t
 .panel{padding:22px}
 footer{line-height:1.8}
 @media (max-width:640px){.grid{gap:12px}.qty-hint{font-size:14.5px;padding:10px 12px}.card .b{padding:12px}.min-badge{font-size:11px;padding:3px 8px}}
+
+/* ===== Cart view: clean, tiles then cart ===== */
+body[data-view="cart"] .hero-text,body[data-view="cart"] .features{display:none}
+body[data-view="cart"] .hero{padding:18px 16px 8px}
+body[data-view="cart"] .hero-inner{grid-template-columns:1fr}
+body[data-view="cart"] .hero-collage{grid-template-columns:repeat(4,1fr)}
+body[data-view="cart"] .tile,body[data-view="cart"] .tile-big,body[data-view="cart"] .tile-wide{grid-row:auto;grid-column:auto;height:110px}
+body[data-view="orders"] .hero,body[data-view="admin"] .hero{display:none}
+@media (max-width:640px){body[data-view="cart"] .hero-collage{grid-template-columns:1fr 1fr}body[data-view="cart"] .tile{height:90px}}

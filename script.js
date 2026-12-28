@@ -16,9 +16,9 @@ const PRODUCTS = [
  {id:'okra', cat:'veg', ar:'بامية', en:'Okra', price:72, img:'https://kinsyfresh.com/wp-content/uploads/2026/11/okra-lady-finger-fresh-farm-uae.webp'},
  {id:'greenbeans', cat:'veg', ar:'فاصوليا خضراء', en:'Green Beans', price:32, img:'https://thegardenbox.com.au/wp-content/uploads/2026/09/green-beans-complete.png'},
  {id:'peas', cat:'veg', ar:'بسلة', en:'Peas', price:30, img:'https://thumbnails.yayimages.com/12/284/12284050.jpg'},
- {id:'cabbage', cat:'veg', ar:'كرنب', en:'Cabbage', price:27, img:'https://chowhound.com/img/gallery/when-cabbage-in-season-best-time-buy/intro-1770908547.sm.webp'},
- {id:'cauliflower', cat:'veg', ar:'قرنبيط', en:'Cauliflower', price:30, img:'https://stlistoprodjzp6wl.blob.core.windows.net/uploads/listing/70c1db4d07264129bdf5a07ad90fb8e0-480.webp'},
- {id:'lettuce', cat:'veg', ar:'خس', en:'Lettuce', price:12, img:'https://static.vecteezy.com/system/resources/previews/052/680/732/non_2x/fresh-green-lettuce-head-free-png.png'},
+ {id:'cabbage', cat:'veg', unit:'piece', ar:'كرنب', en:'Cabbage', price:27, img:'https://chowhound.com/img/gallery/when-cabbage-in-season-best-time-buy/intro-1770908547.sm.webp'},
+ {id:'cauliflower', cat:'veg', unit:'piece', ar:'قرنبيط', en:'Cauliflower', price:30, img:'https://stlistoprodjzp6wl.blob.core.windows.net/uploads/listing/70c1db4d07264129bdf5a07ad90fb8e0-480.webp'},
+ {id:'lettuce', cat:'veg', unit:'piece', ar:'خس', en:'Lettuce', price:12, img:'https://static.vecteezy.com/system/resources/previews/052/680/732/non_2x/fresh-green-lettuce-head-free-png.png'},
  {id:'garlic', cat:'veg', ar:'ثوم', en:'Garlic', price:42, img:'https://blogchef.net/wp-content/uploads/2021/11/Substitutes-for-Garlic-Cloves-2-1536x1024.jpg'},
  {id:'lemon', cat:'veg', ar:'ليمون', en:'Lemons', price:35, img:'https://www.lacademie.com/wp-content/uploads/2022/07/lemon-fresh.jpg'},
  {id:'sweetpotato', cat:'veg', ar:'بطاطا', en:'Sweet Potatoes', price:18, img:'https://positivebloom.com/wp-content/uploads/2023/07/Raw-sweet-potatoes.jpg'},
@@ -129,8 +129,8 @@ function allProducts(includeHidden){
 const cart = {};
 let cat = 'all', lang = 'ar', view = 'store';
 const T = {
- ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',meat:'لحوم',fish:'أسماك',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل بنص التمن 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeHelwanLabel:'توصيل حلوان (جنيه)',feeMayAtlasLabel:'توصيل 15 مايو وأطلس (جنيه)',areaLabel:'منطقتك',halfFrom:'التوصيل بنص التمن من (جنيه)',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipMeat:'🥩 لحوم بلدي',chipFish:'🐟 أسماك فريش',chipHalf:'⚖️ الخضار والفاكهة من نص كيلو بس!',qtyHint:'⚖️ الخضار والفاكهة من نص كيلو — والفراخ واللحوم والأسماك من كيلو كامل',minHalf:'من نص كيلو ⚖️',minKg:'من كيلو',chipFree:'🚚 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',footerNote:'خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — الخضار والفاكهة بالنص كيلو، والباقي من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل داخل حلوان و15 مايو وأطلس فقط: حلوان 15 ج، و15 مايو وأطلس 25 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',note:'ملحوظة (اختياري)',notePh:'عايز الفرخة سليمة ولا متقطعة؟ الطماطم ناشفة ولا طرية؟ عايز حاجة أجيبها لك معايا وأنا جاي؟ اكتب ملحوظتك هنا',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.',removeProduct:'شيل المنتج',restoreProduct:'رجّع المنتج',hiddenProducts:'منتجات مشيولة من المتجر',noHidden:'مفيش منتجات مشيولة',hiddenHint:'المنتج المشيول بيختفي من المتجر، وتقدر ترجّعه من هنا أي وقت.',deliveryArea:'📍 التوصيل داخل حلوان و15 مايو وأطلس فقط',freeBanner:'🎉 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',heroCta:'اطلب دلوقتي 🛒',heroNote:'الدفع عند الاستلام 💵',feat1t:'🥬 فريش كل يوم',feat1:'بنختار لك من السوق زي ما تختار بنفسك',feat2t:'🚚 توصيل لحد الباب',feat3t:'💵 الدفع عند الاستلام',feat3:'ادفع كاش وانت بتستلم طلبك',feat4t:'📝 اكتب ملحوظتك',feat4:'الفرخة سليمة ولا متقطعة؟ قولنا وإحنا ننفذ'},
- en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',meat:'Meat',fish:'Fish',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Delivery at half price 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeHelwanLabel:'Helwan delivery (EGP)',feeMayAtlasLabel:'15 May & Atlas delivery (EGP)',areaLabel:'Your area',halfFrom:'Half-price delivery from (EGP)',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipMeat:'🥩 Baladi meat',chipFish:'🐟 Fresh fish',chipHalf:'⚖️ Veg & fruit from just half a kilo!',qtyHint:'⚖️ Veg & fruit from half a kilo — poultry, meat & fish from 1 kg',minHalf:'From ½ kg ⚖️',minKg:'From 1 kg',chipFree:'🚚 Order 800 EGP or more and delivery is half price!',footerNote:'Fresh vegetables, fruits, baladi poultry and meat, and fish — veg & fruit by half kilo, the rest from 1 kg, cash on delivery.',footerDelivery:'Delivery in Helwan, 15 May & Atlas only: Helwan 15 EGP, 15 May & Atlas 25 EGP — orders of 800 EGP or more get delivery at half price 🎉',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',note:'Note (optional)',notePh:'Chicken whole or cut? Tomatoes firm or soft? Want anything brought along on the way? Write your note here',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.',removeProduct:'Remove',restoreProduct:'Restore',hiddenProducts:'Removed products',noHidden:'No removed products',hiddenHint:'A removed product disappears from the store, and you can restore it here anytime.',deliveryArea:'📍 Delivery in Helwan, 15 May & Atlas only',freeBanner:'🎉 Order 800 EGP or more and delivery is half price!',heroCta:'Order now 🛒',heroNote:'Cash on delivery 💵',feat1t:'🥬 Fresh every day',feat1:'Picked from the market like you would yourself',feat2t:'🚚 Delivered to your door',feat3t:'💵 Cash on delivery',feat3:'Pay cash when your order arrives',feat4t:'📝 Add your note',feat4:'Chicken whole or cut? Tell us and we will do it'}
+ ar:{store:'المتجر',cart:'السلة',myOrders:'طلباتي',admin:'إدارة المحل',logout:'خروج',all:'الكل',veg:'خضار',fruit:'فاكهة',poultry:'فراخ وطيور',meat:'لحوم',fish:'أسماك',subtotal:'المجموع',delivery:'التوصيل',total:'الإجمالي (الدفع عند الاستلام)',yourData:'بياناتك',confirm:'أكّد الطلب على واتساب',confirmShort:'أكّد الطلب ✅',stickyTotal:'إجمالي السلة',kg:'كيلو',piece:'قطعة',perKg:'ج / كيلو',empty:'السلة فاضية، اختار حاجة من المتجر',free:'التوصيل بنص التمن 🎉',todaySales:'مبيعات النهارده',ordersCount:'عدد الطلبات',orders:'الطلبات',prices:'أسعار المنتجات',addProduct:'ضيف منتج جديد',add:'ضيف المنتج',deliveryFees:'رسوم التوصيل',feeHelwanLabel:'توصيل حلوان (جنيه)',feeMayAtlasLabel:'توصيل 15 مايو وأطلس (جنيه)',areaLabel:'منطقتك',halfFrom:'التوصيل بنص التمن من (جنيه)',save:'حفظ',noOrders:'لسه مفيش طلبات',noResults:'مفيش منتجات مطابقة لبحثك',fresh:'فريش',chipFresh:'🥬 خضار وفاكهة فريش',chipPoultry:'🐔 فراخ وطيور بلدي',chipMeat:'🥩 لحوم بلدي',chipFish:'🐟 أسماك فريش',chipHalf:'⚖️ الخضار والفاكهة من نص كيلو بس!',qtyHint:'⚖️ الخضار والفاكهة من نص كيلو — والفراخ واللحوم والأسماك من كيلو كامل',minHalf:'من نص كيلو ⚖️',minKg:'من كيلو',perPiece:'ج / واحدة',byPiece:'بالواحدة',onePiece:'واحدة',chipFree:'🚚 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',footerNote:'خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك — الخضار والفاكهة بالنص كيلو، والباقي من كيلو، والدفع عند الاستلام.',footerDelivery:'التوصيل داخل حلوان و15 مايو وأطلس فقط: حلوان 15 ج، و15 مايو وأطلس 25 ج — واطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن 🎉',loginSlogan:'مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك',loginTitle:'سجّل دخولك بـ Gmail',loginHint:'اكتب بياناتك مرة واحدة، وبعدها هتدخل على طول من نفس الجهاز',loginBtn:'ادخل واطلب',adminExit:'خروج من وضع الإدارة',pinTitle:'دخول الإدارة',pinHint:'اكتب الرقم السري بتاع صاحب المحل',pinEnter:'ادخل',pinCancel:'إلغاء',pinWrong:'الرقم السري غلط',note:'ملحوظة (اختياري)',notePh:'عايز الفرخة سليمة ولا متقطعة؟ الطماطم ناشفة ولا طرية؟ عايز حاجة أجيبها لك معايا وأنا جاي؟ اكتب ملحوظتك هنا',adminNote:'ملحوظة: التعديلات هنا بتتحفظ على الجهاز ده بس، لأن الموقع ثابت من غير Database.',removeProduct:'شيل المنتج',restoreProduct:'رجّع المنتج',hiddenProducts:'منتجات مشيولة من المتجر',noHidden:'مفيش منتجات مشيولة',hiddenHint:'المنتج المشيول بيختفي من المتجر، وتقدر ترجّعه من هنا أي وقت.',deliveryArea:'📍 التوصيل داخل حلوان و15 مايو وأطلس فقط',freeBanner:'🎉 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!',heroCta:'اطلب دلوقتي 🛒',heroNote:'الدفع عند الاستلام 💵',feat1t:'🥬 فريش كل يوم',feat1:'بنختار لك من السوق زي ما تختار بنفسك',feat2t:'🚚 توصيل لحد الباب',feat3t:'💵 الدفع عند الاستلام',feat3:'ادفع كاش وانت بتستلم طلبك',feat4t:'📝 اكتب ملحوظتك',feat4:'الفرخة سليمة ولا متقطعة؟ قولنا وإحنا ننفذ'},
+ en:{store:'Store',cart:'Cart',myOrders:'My Orders',admin:'Shop Dashboard',logout:'Log out',all:'All',veg:'Vegetables',fruit:'Fruits',poultry:'Poultry',meat:'Meat',fish:'Fish',subtotal:'Subtotal',delivery:'Delivery',total:'Total (cash on delivery)',yourData:'Your details',confirm:'Confirm order on WhatsApp',confirmShort:'Confirm order ✅',stickyTotal:'Cart total',kg:'kg',piece:'pieces',perKg:'EGP / kg',empty:'Your cart is empty',free:'Delivery at half price 🎉',todaySales:"Today's sales",ordersCount:'Orders',orders:'Orders',prices:'Product prices',addProduct:'Add a new product',add:'Add product',deliveryFees:'Delivery fees',feeHelwanLabel:'Helwan delivery (EGP)',feeMayAtlasLabel:'15 May & Atlas delivery (EGP)',areaLabel:'Your area',halfFrom:'Half-price delivery from (EGP)',save:'Save',noOrders:'No orders yet',noResults:'No products match your search',fresh:'Fresh',chipFresh:'🥬 Fresh vegetables & fruits',chipPoultry:'🐔 Baladi poultry',chipMeat:'🥩 Baladi meat',chipFish:'🐟 Fresh fish',chipHalf:'⚖️ Veg & fruit from just half a kilo!',qtyHint:'⚖️ Veg & fruit from half a kilo — poultry, meat & fish from 1 kg',minHalf:'From ½ kg ⚖️',minKg:'From 1 kg',perPiece:'EGP / piece',byPiece:'By piece',onePiece:'piece',chipFree:'🚚 Order 800 EGP or more and delivery is half price!',footerNote:'Fresh vegetables, fruits, baladi poultry and meat, and fish — veg & fruit by half kilo, the rest from 1 kg, cash on delivery.',footerDelivery:'Delivery in Helwan, 15 May & Atlas only: Helwan 15 EGP, 15 May & Atlas 25 EGP — orders of 800 EGP or more get delivery at half price 🎉',loginSlogan:'Too lazy to go out? Baaamo brings the whole market to you',loginTitle:'Log in with your Gmail',loginHint:'Enter your details once, then you stay logged in on this device',loginBtn:'Enter and order',adminExit:'Exit admin mode',pinTitle:'Admin login',pinHint:'Enter the shop owner PIN',pinEnter:'Enter',pinCancel:'Cancel',pinWrong:'Wrong PIN',note:'Note (optional)',notePh:'Chicken whole or cut? Tomatoes firm or soft? Want anything brought along on the way? Write your note here',adminNote:'Note: changes here are saved on this device only, since this is a static site with no database.',removeProduct:'Remove',restoreProduct:'Restore',hiddenProducts:'Removed products',noHidden:'No removed products',hiddenHint:'A removed product disappears from the store, and you can restore it here anytime.',deliveryArea:'📍 Delivery in Helwan, 15 May & Atlas only',freeBanner:'🎉 Order 800 EGP or more and delivery is half price!',heroCta:'Order now 🛒',heroNote:'Cash on delivery 💵',feat1t:'🥬 Fresh every day',feat1:'Picked from the market like you would yourself',feat2t:'🚚 Delivered to your door',feat3t:'💵 Cash on delivery',feat3:'Pay cash when your order arrives',feat4t:'📝 Add your note',feat4:'Chicken whole or cut? Tell us and we will do it'}
 };
 
 // عرض الكمية بالعربي: نص كيلو، كيلو، كيلو ونص، اتنين كيلو، اتنين ونص...
@@ -145,6 +145,10 @@ function kgLabel(kg){
 }
 function money(n){ return (Math.round(n * 100) / 100).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US') + (lang === 'ar' ? ' ج' : ' EGP'); }
 
+function isPiece(p){ return p && p.unit === 'piece'; }
+function isPoultryPieces(p){ return p && p.cat === 'poultry' && p.pieces !== false; }
+function lineTotal(p,it){ if(isPiece(p)) return it.pieces * p.price; const n = isPoultryPieces(p) ? Math.max(it.pieces,1) : 1; return it.kg * n * p.price; }
+function qtyText(p,it){ if(isPiece(p)) return it.pieces + ' ' + (lang==='ar'?'واحدة':'piece(s)'); if(isPoultryPieces(p) && it.pieces>0) return it.pieces + ' × ' + kgLabel(it.kg) + ' = ' + kgLabel(it.kg*it.pieces); return kgLabel(it.kg); }
 function item(id){ if(!cart[id]) cart[id] = {kg:0, pieces:0}; return cart[id]; }
 function esc(v){ return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function change(id, field, d){
@@ -157,6 +161,11 @@ function change(id, field, d){
     else it.kg = Math.max(0, +(it.kg + d).toFixed(2));
   }else{
     it[field] = Math.max(0, +(it[field] + d).toFixed(2));
+  }
+  if(isPoultryPieces(prod)){
+    if(it.kg > 0 && it.pieces === 0) it.pieces = 1;
+    if(it.pieces > 0 && it.kg === 0) it.kg = 1;
+    if(it.kg === 0) it.pieces = 0;
   }
   updateCard(id);   // حدّث الكارت ده بس، من غير إعادة رسم الصفحة
   updateTotalsUI();
@@ -172,17 +181,23 @@ function updateCard(id){
   const pcEl = card.querySelector('.qty-pieces');
   if(pcEl) pcEl.textContent = it.pieces + ' ' + T[lang].piece;
   const lt = card.querySelector('.line-total');
-  if(lt && prod) lt.textContent = it.kg > 0 ? '= ' + money(it.kg * prod.price) : '';
+  if(lt && prod) lt.textContent = lineTotal(prod,it) > 0 ? '= ' + money(lineTotal(prod,it)) : '';
 }
 function goShop(c){ showView('store'); filterCat(c); document.querySelector('.tabs').scrollIntoView({behavior:'smooth'}); }
 function filterCat(c){ cat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); render(); }
 function showView(v){
   if(v === 'admin' && !isAdmin){ promptPin(); return; } // الداشبورد لصاحب المحل بس
   view = v;
+  document.body.dataset.view = v;
   document.querySelectorAll('.tab[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   ['store','cart','orders','admin'].forEach(x => document.getElementById('view-' + x).classList.toggle('hidden', x !== v));
-  window.scrollTo({top:0, behavior:'smooth'});
   render();
+  if(v === 'cart'){
+    const el = document.getElementById('view-cart');
+    window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70), behavior:'smooth'});
+  }else{
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
 }
 // ===== دخول الإدارة السري: 5 دوسات على اللوجو أو ?admin=1، وبعدها الـ PIN =====
 let logoTaps = 0, logoTapTimer;
@@ -290,15 +305,15 @@ function totals(){
   let sub = 0; const lines = [];
   for(const p of allProducts()){
     const it = cart[p.id];
-    if(!it || it.kg <= 0) continue;
-    const line = it.kg * p.price;
+    if(!it || lineTotal(p,it) <= 0) continue;
+    const line = lineTotal(p,it);
     sub += line; lines.push({p, it, line});
   }
   const del = sub === 0 ? 0 : sub >= fees.halfFrom ? areaFee() / 2 : areaFee();
   return {sub, del, total: sub + del, lines};
 }
 function orderRow(o){
-  const items = o.items.map(i => `${esc(i.name)} ${kgLabel(i.kg)}${i.pieces ? ` (${i.pieces} قطعة)` : ''}`).join('، ');
+  const items = o.items.map(i => `${esc(i.name)} ${esc(i.qty || kgLabel(i.kg))}`).join('، ');
   return `<div class="row"><span>${new Date(o.at).toLocaleString('ar-EG')}${o.area ? `<br><span class="muted">📍 المنطقة: ${esc(AREA_NAMES[o.area] ? AREA_NAMES[o.area].ar : o.area)}</span>` : ''}<br><span class="muted">${items}</span>${o.note ? `<br><span class="muted">📝 ${esc(o.note)}</span>` : ''}</span><b>${o.total} ج</b></div>`;
 }
 let toastTimer;
@@ -326,12 +341,16 @@ function render(){
       </div>
       <div class="b">
         <div class="name">${name}</div>
-        <div class="price-row"><div class="price">${p.price} ${T[lang].perKg}</div><span class="min-badge${(p.cat==='veg'||p.cat==='fruit')?' gold':''}">${(p.cat==='veg'||p.cat==='fruit')?T[lang].minHalf:T[lang].minKg}</span></div>
-        <div class="step">
+        <div class="price-row"><div class="price">${p.price} ${isPiece(p)?T[lang].perPiece:T[lang].perKg}</div><span class="min-badge${(p.cat==='veg'||p.cat==='fruit')?' gold':''}">${isPiece(p)?T[lang].byPiece:((p.cat==='veg'||p.cat==='fruit')?T[lang].minHalf:T[lang].minKg)}</span></div>
+        ${isPiece(p) ? `<div class="step">
+          <button type="button" aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
+          <span class="qty-pieces">${it.pieces} ${T[lang].onePiece}</span>
+          <button type="button" aria-label="−" onclick="change('${p.id}','pieces',-1)">−</button>
+        </div>` : `<div class="step">
           <button type="button" aria-label="+" onclick="change('${p.id}','kg',${KG_STEP})">+</button>
           <span class="qty-kg">${kgLabel(it.kg)}</span>
           <button type="button" aria-label="−" onclick="change('${p.id}','kg',-${KG_STEP})">−</button>
-        </div>
+        </div>`}
         ${p.cat === 'poultry' && p.pieces !== false ? `<div class="step pieces">
           <button type="button" aria-label="+" onclick="change('${p.id}','pieces',1)">+</button>
           <span class="qty-pieces">${it.pieces} ${T[lang].piece}</span>
@@ -350,7 +369,7 @@ function render(){
 function updateTotalsUI(){
   const t = totals();
   document.getElementById('cart').innerHTML = t.lines.length
-    ? t.lines.map(l => `<div class="row"><span>${lang === 'ar' ? l.p.ar : (l.p.en || l.p.ar)} — ${kgLabel(l.it.kg)}${l.it.pieces ? ` / ${l.it.pieces} ${T[lang].piece}` : ''}</span><b>${money(l.line)}</b></div>`).join('')
+    ? t.lines.map(l => `<div class="row"><span>${lang === 'ar' ? l.p.ar : (l.p.en || l.p.ar)} — ${qtyText(l.p,l.it)}</span><b>${money(l.line)}</b></div>`).join('')
     : `<p class="muted">${T[lang].empty}</p>`;
   document.getElementById('sub').textContent = money(t.sub);
   document.getElementById('del').textContent = money(t.del);
@@ -511,9 +530,9 @@ function order(){
   computeAdmin(); applyAdminUI();
   const note = document.getElementById('orderNote').value.trim();
   orders.push({at: Date.now(), total: t.total, note, area, delivery: t.del, customer:{name, phone, address, email: customer.email},
-    items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, line: l.line}))});
+    items: t.lines.map(l => ({name: l.p.ar, kg: l.it.kg, pieces: l.it.pieces, qty: qtyText(l.p,l.it), line: l.line}))});
   save('baaamo_orders', orders);
-  const lines = t.lines.map(l => `- ${l.p.ar}: ${kgLabel(l.it.kg)}${l.it.pieces ? ` (${l.it.pieces} قطعة)` : ''} = ${l.line} ج`).join('\n');
+  const lines = t.lines.map(l => `- ${l.p.ar}: ${qtyText(l.p,l.it)} = ${l.line} ج`).join('\n');
   const msg = `طلب جديد من موقع بااامو 🛒\n${lines}\nالمجموع: ${t.sub} ج\nالمنطقة: ${AREA_NAMES[area].ar}\nالتوصيل: ${t.del} ج\nالإجمالي (الدفع عند الاستلام): ${t.total} ج${note ? `\n\n📝 ملحوظة: ${note}` : ''}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}${email ? `\nالإيميل: ${email}` : ''}`;
   document.getElementById('orderNote').value = '';
   window.open('https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
