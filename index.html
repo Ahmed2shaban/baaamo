@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="بااامو — مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك. خضار وفاكهة فريش وفراخ وطيور ولحوم بلدي وأسماك، اطلب بالكيلو والدفع عند الاستلام.">
 <title>بااامو | مكسل تنزل؟ بااامو يجيبلك السوق كله لحد عندك</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="topbar">
@@ -31,14 +31,14 @@
         <span class="cta-note" data-i18n="heroNote">الدفع عند الاستلام 💵</span>
       </div>
       <div class="hero-chips">
-        <span class="chip" data-i18n="chipHalf">⚖️ خضار وفاكهة بالنص كيلو</span>
+        <span class="chip chip-gold" data-i18n="chipHalf">⚖️ الخضار والفاكهة من نص كيلو بس!</span>
         <span class="chip" data-i18n="chipFree">🚚 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!</span>
       </div>
       <p class="free-banner" data-i18n="freeBanner">🎉 اطلب بـ800 جنيه أو أكتر والتوصيل بنص التمن!</p>
     </div>
     <div class="hero-collage" aria-label="بااامو">
       <button class="tile tile-big" onclick="goShop('veg')"><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=900&q=80" alt="خضار وفاكهة فريش"><span data-i18n="chipFresh">🥬 خضار وفاكهة فريش</span></button>
-      <button class="tile" onclick="goShop('meat')"><img src="https://img.myloview.se/fototapeter/raw-brisket-beef-cut-black-angus-beef-black-background-top-view-400-227137134.jpg" alt="لحوم بلدي"><span data-i18n="chipMeat">🥩 لحوم بلدي</span></button>
+      <button class="tile" onclick="goShop('meat')"><img src="https://www.adamafro.co.uk/cdn/shop/files/beefslices.jpg?v=1787343549&width=600" alt="لحوم بلدي"><span data-i18n="chipMeat">🥩 لحوم بلدي</span></button>
       <button class="tile" onclick="goShop('poultry')"><img src="https://albarakahmeats.com/wp-content/uploads/2022/06/chicken-breast-fillet.jpg" alt="فراخ وطيور"><span data-i18n="chipPoultry">🐔 فراخ وطيور بلدي</span></button>
       <button class="tile tile-wide" onclick="goShop('fish')"><img src="https://platicasdecafe.com.mx/wp-content/uploads/2022/09/tilapia-pexels-kindel-media-.jpg" alt="أسماك فريش"><span data-i18n="chipFish">🐟 أسماك فريش</span></button>
     </div>
@@ -89,6 +89,7 @@
       <span class="search-icon">🔍</span>
       <input class="search" id="search" placeholder="دوّر... طماطم، فراخ بلدي، لحمة، بلطي" oninput="render()">
     </div>
+    <p class="qty-hint" data-i18n="qtyHint">⚖️ الخضار والفاكهة من <b>نص كيلو</b> — والفراخ واللحوم والأسماك من كيلو كامل</p>
     <div class="grid" id="grid"></div>
     <p class="muted empty-note hidden" id="noResults" data-i18n="noResults">مفيش منتجات مطابقة لبحثك</p>
   </section>
@@ -205,6 +206,6 @@
 
 <div class="toast hidden" id="toast"></div>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

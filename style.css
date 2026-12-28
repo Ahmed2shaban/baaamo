@@ -192,3 +192,23 @@ body{background:radial-gradient(900px 500px at 85% -100px,rgba(46,204,113,.16),t
   .features{grid-template-columns:1fr 1fr}
   .hero{padding:36px 16px 28px}
 }
+
+/* ===== Polish: half-kilo clarity & refinement ===== */
+.chip-gold{background:linear-gradient(135deg,#f5c542,#ffb703);color:#0a2e18;border-color:transparent;font-weight:900;box-shadow:0 6px 18px rgba(245,197,66,.35)}
+.qty-hint{margin:2px 0 16px;padding:12px 18px;border-radius:14px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.45);font-weight:800;font-size:16px;text-align:center;line-height:1.6}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.min-badge{font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.min-badge.gold{background:linear-gradient(135deg,#f5c542,#ffb703);color:#0a2e18;border-color:transparent}
+.card .b{padding:16px}
+.card .name{font-size:19px;letter-spacing:-.2px}
+.card{border-width:1px}
+.card:hover{border-color:rgba(46,204,113,.55)}
+.grid{gap:18px}
+.step button{width:40px;height:40px;font-size:22px;box-shadow:0 4px 12px rgba(31,157,77,.35)}
+.step span{font-size:16px}
+.hero .sub{line-height:1.7;max-width:560px}
+.feature{transition:transform .2s}
+.feature:hover{transform:translateY(-3px)}
+.panel{padding:22px}
+footer{line-height:1.8}
+@media (max-width:640px){.grid{gap:12px}.qty-hint{font-size:14.5px;padding:10px 12px}.card .b{padding:12px}.min-badge{font-size:11px;padding:3px 8px}}
